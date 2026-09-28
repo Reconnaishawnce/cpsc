@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPSC-007: Double-Door Tool Bypass | CPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">CPSC</span>
+      <span class="logo-word">Common Physical Security Controls</span>
+    </a>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+      <a href="about.html#contribute" class="btn-cta">Contribute</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+
+    <section class="vuln-hero">
+      <div class="breadcrumb">
+        <a href="index.html">CPSC Library</a>
+        <span>/</span>
+        <span>CPSC-007</span>
+      </div>
+      <div class="vuln-meta-row">
+        <span class="card-number">CPSC-007</span>
+        <span class="severity-badge sev-high">High</span>
+        <span class="cat-badge cat-phys">Physical hardening</span>
+        <span class="cat-badge cat-tech">Hardware upgrade</span>
+      </div>
+      <h1>Double-door tool bypass</h1>
+      <p class="lead">
+        A pair of doors meets in the middle, and where they meet there is a gap. A long, flat, hooked
+        tool slides into that gap from outside, is twisted to catch the push bar on the inside, and is
+        pressed down. The latch retracts and the door swings open. No credential, no damage, and on
+        many pairs no alarm until the leaf is already moving. The exit hardware did exactly what it
+        was built to do; the gap in front of it is the problem.
+      </p>
+    </section>
+
+    <div class="fast-facts">
+      <div class="fact"><div class="fact-label">Attack tool</div><div class="fact-value">Double-door / J-tool (~$20–60)</div></div>
+      <div class="fact"><div class="fact-label">Time to execute</div><div class="fact-value">10–30 seconds</div></div>
+      <div class="fact"><div class="fact-label">Skill required</div><div class="fact-value">Low</div></div>
+      <div class="fact"><div class="fact-label">Detection risk</div><div class="fact-value">Low (no forced entry)</div></div>
+      <div class="fact"><div class="fact-label">Alert generated</div><div class="fact-value">Door-forced alarm only, if armed</div></div>
+    </div>
+
+    <div class="explainer">
+      <div class="explainer-prose">
+        <h2>How the weakness works</h2>
+        <p>
+          Pairs of doors are everywhere on a commercial building: loading docks, rear exits, gym and
+          auditorium doors, corridors that need a wide opening. Each leaf usually carries its own
+          <strong>panic exit device</strong>, a push bar that retracts the latch when anyone inside
+          leans on it. That is correct for life safety. Everyone inside must be able to leave with
+          one push.
+        </p>
+        <p>
+          The weakness is the <strong>meeting stile</strong>, the vertical seam where the two leaves
+          come together. Unless something fills it, there is a gap of a quarter inch or more running
+          the full height of the opening. A <strong>double-door tool</strong>, a long strip of flat
+          steel with a hook on the end, goes into that gap, is turned so the hook reaches around the
+          interior push bar, and is pulled or pressed. The bar depresses exactly as if a person had
+          pushed it, and the latch lets go.
+        </p>
+        <p>
+          On devices with <strong>surface vertical rods</strong>, the same tool can work the exposed
+          rod or the bottom latch directly. Either way <strong>nothing is forced and no credential is
+          read</strong>. The access system sees a normal exit, and a door-position contact is the only
+          thing that can flag it, after the leaf has already opened.
+        </p>
+        <div class="attack-steps">
+          <div class="attack-step"><span class="step-num">01</span><span class="step-text">Attacker finds a pair of doors with an open meeting stile: no mullion, no overlapping astragal, or a weather astragal too thin to stop a tool.</span></div>
+          <div class="attack-step"><span class="step-num">02</span><span class="step-text">The <strong>flat hooked tool is slid into the center gap</strong> at push-bar height and twisted so the hook passes behind the bar or crossbar on the active leaf.</span></div>
+          <div class="attack-step"><span class="step-num">03</span><span class="step-text">The tool is <strong>pulled or pressed to depress the bar</strong>, or on a surface-rod device to lift the rod, and the latch retracts as if pushed from inside.</span></div>
+          <div class="attack-step"><span class="step-num">04</span><span class="step-text">The leaf swings open. <strong>No badge event, no forced entry</strong>. Only a monitored door-position contact can catch it, and only after the door is open.</span></div>
+        </div>
+        <div class="warning-box">
+          <strong>Field note:</strong> Walk your pairs and look straight at the seam. If you can see
+          daylight or slide a business card through at bar height, a tool will go through too. The
+          fix is almost always to fill the seam, not to change the exit device.
+        </div>
+      </div>
+
+      <div class="attack-visual">
+        <div class="av-header">
+          <span class="av-title">How it happens</span>
+          <span class="av-state-label" id="state-label" style="background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)">Pair secured</span>
+        </div>
+        <div class="av-stage">
+          <svg id="diagram" viewBox="0 0 360 280" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid7" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d6dde7" stroke-width="0.5"/>
+              </pattern>
+              <marker id="arrow-amber7" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#c9821c"/>
+              </marker>
+            </defs>
+            <rect width="360" height="280" fill="url(#grid7)"/>
+
+            <!-- Floor -->
+            <rect x="0" y="252" width="360" height="28" fill="#eef2f7" stroke="#d6dde7" stroke-width="0.5"/>
+            <text x="180" y="268" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">FLOOR (interior view of the pair)</text>
+
+            <!-- Frame -->
+            <rect x="34" y="18" width="292" height="14" fill="#e3e9f1" stroke="#d6dde7" stroke-width="1"/>
+            <rect x="34" y="18" width="12" height="234" fill="#e3e9f1" stroke="#d6dde7" stroke-width="1"/>
+            <rect x="314" y="18" width="12" height="234" fill="#e3e9f1" stroke="#d6dde7" stroke-width="1"/>
+
+            <!-- Left leaf (inactive) -->
+            <rect x="46" y="32" width="131" height="220" rx="2" fill="#eef2f7" stroke="#9aa6b8" stroke-width="1.5"/>
+            <!-- Right leaf (active) -->
+            <rect id="active-leaf" x="183" y="32" width="131" height="220" rx="2" fill="#eef2f7" stroke="#9aa6b8" stroke-width="1.5"/>
+
+            <!-- Meeting stile gap -->
+            <rect x="177" y="32" width="6" height="220" fill="rgba(200,55,42,0.18)" stroke="rgba(200,55,42,0.5)" stroke-width="0.6"/>
+            <text x="180" y="46" font-family="IBM Plex Mono, monospace" font-size="7" fill="#b8382c" text-anchor="middle">gap</text>
+
+            <!-- Push bars -->
+            <rect x="60" y="134" width="104" height="12" rx="3" fill="#c4ccd8" stroke="#9aa6b8" stroke-width="1.2"/>
+            <rect id="bar-active" x="196" y="134" width="104" height="12" rx="3" fill="#c4ccd8" stroke="#9aa6b8" stroke-width="1.2"/>
+            <text x="112" y="160" font-family="IBM Plex Mono, monospace" font-size="7" fill="#7a869b" text-anchor="middle">push bar</text>
+            <text x="248" y="160" font-family="IBM Plex Mono, monospace" font-size="7" fill="#7a869b" text-anchor="middle">push bar</text>
+
+            <!-- Latches on active leaf (top and bottom into frame) -->
+            <rect id="latch-top" x="242" y="24" width="12" height="12" rx="1" fill="#9aa6b8" stroke="#7a869b" stroke-width="1"/>
+            <rect id="latch-bot" x="242" y="246" width="12" height="12" rx="1" fill="#9aa6b8" stroke="#7a869b" stroke-width="1"/>
+            <text x="270" y="30" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#7a869b">latch</text>
+
+            <!-- Tool through the gap -->
+            <g id="tool-group" opacity="0">
+              <path d="M 180 210 L 180 148 Q 180 140 188 140 L 206 140" fill="none" stroke="rgba(234,148,45,0.95)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="180" cy="218" r="8" fill="rgba(234,148,45,0.15)" stroke="rgba(234,148,45,0.35)" stroke-width="1"/>
+              <text x="180" y="221" font-family="IBM Plex Mono, monospace" font-size="6" fill="#c9821c" text-anchor="middle">tool</text>
+              <text x="214" y="206" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c">from outside</text>
+              <path id="press-arrow" d="M 226 122 L 226 132" fill="none" stroke="#c9821c" stroke-width="1.5" marker-end="url(#arrow-amber7)" opacity="0"/>
+            </g>
+
+            <!-- Success overlay -->
+            <g id="success-group" opacity="0">
+              <rect x="56" y="178" width="118" height="36" rx="4" fill="rgba(220,50,47,0.15)" stroke="rgba(220,50,47,0.4)" stroke-width="1"/>
+              <text x="115" y="198" font-family="IBM Plex Mono, monospace" font-size="9" fill="#cf3f31" text-anchor="middle" font-weight="500">LATCH RETRACTED</text>
+              <text x="115" y="209" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#cf3f31" text-anchor="middle" opacity="0.75">no credential · no forced entry</text>
+            </g>
+          </svg>
+        </div>
+        <div class="av-caption" id="av-caption">A pair of doors, each with a panic push bar. The leaves meet at the center with an open gap at the meeting stile.</div>
+        <div class="av-controls">
+          <button class="av-btn" id="btn-prev" disabled onclick="changeState(-1)">← Prev</button>
+          <div class="av-dots">
+            <button class="av-dot active" onclick="goState(0)"></button>
+            <button class="av-dot" onclick="goState(1)"></button>
+            <button class="av-dot" onclick="goState(2)"></button>
+          </div>
+          <button class="av-btn" id="btn-next" onclick="changeState(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top: 52px;">
+
+    <div class="section-header">
+      <div class="section-label">Mitigation framework</div>
+      <div class="section-title">How to defend against this</div>
+      <p class="section-desc">Four layers, strongest first. Filling the meeting stile takes the tool's path away, concealing the rods and latches leaves it nothing to work, a guard plate covers what has to stay exposed, and detection catches what is left. None of it may slow an exit from inside.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Category:</span>
+      <button class="filter-btn active" data-mit-filter="all">All</button>
+      <button class="filter-btn" data-mit-filter="phys">Physical</button>
+      <button class="filter-btn" data-mit-filter="tech">Hardware</button>
+      <button class="filter-btn" data-mit-filter="detect">Detection</button>
+    </div>
+
+    <div class="card-grid" id="mit-grid">
+
+      <div class="mit-card" data-mit-cat="phys">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Close the center gap</div>
+          <span class="cat-badge cat-phys">Physical</span>
+        </div>
+        <p class="mit-card-desc">No open seam at the meeting stile means no way in for the tool. This is the durable fix and it usually costs less than new exit hardware.</p>
+        <div class="mit-points">
+          <div class="mit-point">Fit a keyed-removable center mullion. It fills the seam, gives each rim device a solid strike, and still comes out with one key turn when the full width is needed.</div>
+          <div class="mit-point">Where a mullion will not work, fit an overlapping security astragal on the active leaf so the seam is covered by steel, not open air.</div>
+          <div class="mit-point">Add a door coordinator so the inactive leaf always closes first and the astragal actually seats instead of hanging over an open gap.</div>
+          <div class="mit-point">Verify the finished seam in the field. An astragal set with a visible gap, or a mullion left out after a delivery, is exactly the opening the tool needs.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Hide the rods and latches</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">If the tool does reach in, leave it nothing to grab. Concealed hardware keeps the working parts inside the leaf.</p>
+        <div class="mit-points">
+          <div class="mit-point">Specify concealed vertical rod exit devices. The rods and the top and bottom latches live inside the door, so there is nothing exposed at the seam to lift or push.</div>
+          <div class="mit-point">Avoid surface vertical rods and exposed bottom latches on any pair an outsider can reach. They are the easiest target for a tool worked into the gap.</div>
+          <div class="mit-point">Choose a push pad that sits close to the door face and offers little for a hook to catch behind, and make sure the dogging feature is not left engaged.</div>
+          <div class="mit-point">Where the pair is access-controlled, release on a credential with electric latch retraction rather than leaving the mechanical bar as the only thing between the gap and the latch.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="phys">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Guard the meeting stile</div>
+          <span class="cat-badge cat-phys">Physical</span>
+        </div>
+        <p class="mit-card-desc">Where a mullion and full astragal are not options, cover the part of the seam that matters: the band at push-bar height.</p>
+        <div class="mit-points">
+          <div class="mit-point">Fit a latch or meeting-stile guard plate on the active leaf over the bar and latch zone so a tool cannot be angled in at that height.</div>
+          <div class="mit-point">Keep door clearances tight. Rehang or shim a pair whose seam has opened up with age, and replace a thin weather astragal with one that overlaps.</div>
+          <div class="mit-point">Seal the top and bottom of the pair as well, since a tool can be worked in at the header or the undercut (see CPSC-002).</div>
+          <div class="mit-point">Treat this as the fallback. A plate narrows the target; a mullion or astragal removes it.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="detect">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Alarm triggers for the double-door tool</div>
+          <span class="cat-badge cat-detect">Detection</span>
+        </div>
+        <p class="mit-card-desc">Where prevention is not in place yet, make an attempt loud and reviewable in real time.</p>
+        <div class="mit-points">
+          <div class="mit-point">Monitor a door-position contact on each leaf and alarm on any opening with no matching badge or request-to-exit, so a tool-opened door never clears as a normal exit.</div>
+          <div class="mit-point">Wire the exit device's request-to-exit switch and treat a door-open with no bar press as forced, since the switch does not close when a tool works the latch from outside.</div>
+          <div class="mit-point">Keep the door-forced shunt short. The attacker is through the moment the leaf moves.</div>
+          <div class="mit-point">Cover the pair with a camera framed on the seam at bar height and route after-hours openings to the monitoring center as an event to investigate.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider" style="margin-top: 44px;">
+
+    <div class="section-header">
+      <div class="section-label">Vetted hardware &amp; standards</div>
+      <div class="section-title">Reference Technology</div>
+      <p class="section-desc">Real, current hardware and standards that close this attack, strongest first. Open any card for the data sheet, a link to the manufacturer, and field notes from people who have deployed it. Add your own.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Type:</span>
+      <button class="filter-btn active" data-prod-filter="all">All</button>
+      <button class="filter-btn" data-prod-filter="door">Door hardware</button>
+      <button class="filter-btn" data-prod-filter="egress">Egress systems</button>
+      <button class="filter-btn" data-prod-filter="guard">Guards</button>
+      <button class="filter-btn" data-prod-filter="standard">Standards</button>
+    </div>
+
+    <div class="card-grid" id="prod-grid" style="padding-bottom: 80px;">
+      </div>
+
+  </main>
+
+  <footer class="page-wrap">
+    <div class="site-footer">
+      <span class="footer-brand">Common Physical Security Controls</span>
+      <span>CPSC-007 · Double-door tool bypass</span>
+      <a href="https://pinerisk.com" class="footer-link">pinerisk.com →</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const states = [
+      {
+        label: 'Pair secured', labelStyle: 'background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)',
+        caption: 'A pair of doors, each with a panic push bar. The leaves meet at the center with an open gap at the meeting stile.',
+        setup(svg) {
+          svg.getElementById('tool-group').style.opacity = '0';
+          svg.getElementById('press-arrow').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('bar-active').setAttribute('transform','translate(0,0)');
+          svg.getElementById('bar-active').setAttribute('fill','#c4ccd8');
+          svg.getElementById('latch-top').setAttribute('transform','translate(0,0)');
+          svg.getElementById('latch-bot').setAttribute('transform','translate(0,0)');
+          svg.getElementById('latch-top').setAttribute('fill','#9aa6b8');
+          svg.getElementById('latch-bot').setAttribute('fill','#9aa6b8');
+          svg.getElementById('active-leaf').setAttribute('stroke','#9aa6b8');
+        }
+      },
+      {
+        label: 'Tool in the gap', labelStyle: 'background:var(--high-bg);color:var(--high-text);border:1px solid var(--high-border)',
+        caption: 'A flat hooked tool slides into the center gap from outside and is twisted so the hook reaches around the push bar on the active leaf.',
+        setup(svg) {
+          svg.getElementById('tool-group').style.opacity = '1';
+          svg.getElementById('press-arrow').style.opacity = '1';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('bar-active').setAttribute('transform','translate(0,0)');
+          svg.getElementById('bar-active').setAttribute('fill','#e9c98a');
+          svg.getElementById('latch-top').setAttribute('transform','translate(0,0)');
+          svg.getElementById('latch-bot').setAttribute('transform','translate(0,0)');
+          svg.getElementById('latch-top').setAttribute('fill','#c9821c');
+          svg.getElementById('latch-bot').setAttribute('fill','#c9821c');
+          svg.getElementById('active-leaf').setAttribute('stroke','#c9821c');
+        }
+      },
+      {
+        label: 'Latch retracted', labelStyle: 'background:var(--critical-bg);color:var(--critical-text);border:1px solid var(--critical-border)',
+        caption: 'The bar is pressed down by the tool exactly as a hand would press it. The top and bottom latches retract and the leaf opens from outside, with no credential and no forced entry.',
+        setup(svg) {
+          svg.getElementById('tool-group').style.opacity = '0.4';
+          svg.getElementById('press-arrow').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '1';
+          svg.getElementById('bar-active').setAttribute('transform','translate(0,6)');
+          svg.getElementById('bar-active').setAttribute('fill','#cf3f31');
+          svg.getElementById('latch-top').setAttribute('transform','translate(0,10)');
+          svg.getElementById('latch-bot').setAttribute('transform','translate(0,-10)');
+          svg.getElementById('latch-top').setAttribute('fill','#cf3f31');
+          svg.getElementById('latch-bot').setAttribute('fill','#cf3f31');
+          svg.getElementById('active-leaf').setAttribute('stroke','#cf3f31');
+        }
+      }
+    ];
+
+    let currentState = 0;
+    const svg = document.getElementById('diagram');
+    function renderState(i) {
+      states[i].setup(svg);
+      document.getElementById('av-caption').textContent = states[i].caption;
+      document.getElementById('state-label').textContent = states[i].label;
+      document.getElementById('state-label').style.cssText = states[i].labelStyle;
+      document.getElementById('btn-prev').disabled = i === 0;
+      document.getElementById('btn-next').disabled = i === states.length - 1;
+      document.querySelectorAll('.av-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    function changeState(dir) { currentState = Math.max(0, Math.min(states.length - 1, currentState + dir)); renderState(currentState); }
+    function goState(i) { currentState = i; renderState(i); }
+
+    document.querySelectorAll('[data-mit-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mit-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.mitFilter;
+        document.querySelectorAll('#mit-grid .mit-card').forEach(c => { c.style.display = f === 'all' || c.dataset.mitCat === f ? '' : 'none'; });
+      });
+    });
+
+    // ---- Reference technology ----
+    const PRODUCTS = [
+      { cat: 'door', maker: 'Von Duprin / Allegion', name: '9954 Removable Mullion',
+        type: 'Keyed-removable center mullion for pairs',
+        image: 'https://www.trudoor.com/cdn/shop/files/ec9d7596e956d1afc43fe4fe3f78ff2c_a9bd7b60-ee52-4717-90bf-4dd430a3c332.jpg?v=1763667808',
+        datasheet: 'https://www.trudoor.com/cdn/shop/files/VonDuprin9954RemovableMullionsInstallationInstructions.pdf?v=10792895341235755243',
+        productUrl: 'https://www.vonduprin.com/en/products/options-accessories/mullions.html',
+        blurb: 'A fire-rated steel mullion that stands between the two leaves, gives each rim exit device a fixed strike, and fills the meeting-stile gap. The keyed-removable KR9954 self-locks when reinstalled and comes out with one turn of a cylinder for wide loads.',
+        defeats: 'With the seam filled by a steel post there is no gap to slide a tool into, so the push bars cannot be reached from outside at all. It is the strongest single answer for a pair.',
+        tags: ['Center mullion', 'Keyed removable', 'Fire-rated'],
+        specs: [['Material','Steel mullion'],['Height','87" (other lengths available)'],['Fire rating','UL listed A/B label, up to 3 hours'],['Strike prep','Two 499F or 268 strikes (KR9954)'],['Finish','689 aluminum / 695 dark bronze']],
+        comments: [] },
+      { cat: 'door', maker: 'Pemko / Assa Abloy', name: '355CS Overlapping Astragal',
+        type: 'Overlapping meeting-stile astragal with seal',
+        image: 'https://www.trudoor.com/cdn/shop/files/355CS-T-Shaped-Astragal-with-Silicone-Insert.jpg?crop=center&height=440&v=1736479209&width=440',
+        datasheet: 'https://www.trudoor.com/cdn/shop/files/Pemko-355S-Cut-Sheet.pdf?v=6921434685516932262',
+        productUrl: 'https://www.pemko.com/en/products/astragals-meeting-stiles/t-overlapping-and-security-astragals/product-details.aehpdp-355-series-ag_pemko_302334',
+        blurb: 'A T-shaped aluminum astragal with a silicone seal that overlaps the meeting stile of a pair, closing the seam against smoke, light, and drafts. The overlap also physically covers the gap between the two leaves.',
+        defeats: 'The overlapping profile bridges the seam so a flat tool cannot be slid between the leaves to reach the bar. Pair it with a coordinator so the overlap always seats.',
+        tags: ['Astragal', 'Meeting stile', 'Fire / smoke rated'],
+        specs: [['Profile','T-shaped overlapping, surface mounted'],['Width','1-3/8"'],['Height','1/4"'],['Lengths','84", 96", 120"'],['Ratings','UL10C fire, UL1784 smoke']],
+        comments: [] },
+      { cat: 'egress', maker: 'Von Duprin / Allegion', name: '98/99 Concealed Vertical Rod',
+        type: 'Concealed vertical rod exit device',
+        image: 'https://www.vonduprin.com/content/dam/von-duprin/product-images/options-&-accessories/VON_99_EO_AX_626_1000x10000_SL.png',
+        datasheet: 'https://us.allegion.com/content/dam/allegion-us-2/web-files/von-duprin-/installation-documents/Von_Duprin_98_9947_Concealed_Vertical_Rod_Exit_Device_Installation_Instructions_107603.pdf',
+        productUrl: 'https://www.vonduprin.com/en/products/exit-devices/98-99-series.html',
+        blurb: 'A Grade 1 push-pad exit device that latches at the top and bottom of the leaf through rods concealed inside the door. On a pair it lets each leaf latch to the frame with no mullion and no exposed rod or bottom latch.',
+        defeats: 'With the rods and latches hidden inside the leaf there is no surface hardware at the meeting stile for a tool to lift or push, so even a tool that gets into the gap finds only a flat push pad it cannot easily hook. Pair it with a sealed seam.',
+        tags: ['CVR', 'Push pad', 'No exposed rods'],
+        specs: [['Type','Concealed vertical rod exit device'],['Grade','ANSI/BHMA A156.3 Grade 1'],['Bolts','Deadlocking top & bottom, 5/8" throw'],['Listings','UL panic; fire-rated (9847-F / 9947-F)'],['Doors','Metal (9847/9947), wood (9947WDC)']],
+        comments: [] }
+    ];
+    CPSC.initProducts({ gridId: 'prod-grid', products: PRODUCTS });
+  </script>
+
+</body>
+</html>
