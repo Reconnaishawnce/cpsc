@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPSC-010: Key Control Failures | CPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">CPSC</span>
+      <span class="logo-word">Common Physical Security Controls</span>
+    </a>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+      <a href="about.html#contribute" class="btn-cta">Contribute</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+
+    <section class="vuln-hero">
+      <div class="breadcrumb">
+        <a href="index.html">CPSC Library</a>
+        <span>/</span>
+        <span>CPSC-010</span>
+      </div>
+      <div class="vuln-meta-row">
+        <span class="card-number">CPSC-010</span>
+        <span class="severity-badge sev-high">High</span>
+        <span class="cat-badge cat-tech">Hardware upgrade</span>
+        <span class="cat-badge cat-policy">Operational</span>
+      </div>
+      <h1>Key control failures</h1>
+      <p class="lead">
+        A mechanical key is a credential that never expires, never logs, and can be copied for a
+        few dollars at a kiosk. Most buildings still run on them. When the keyway is unrestricted,
+        the keys hang in a clear box in the lobby, and nobody can say who has which key, an
+        attacker does not need to pick or force anything. They read the key, copy the key, and
+        walk in with a working credential that leaves no record at all.
+      </p>
+    </section>
+
+    <div class="fast-facts">
+      <div class="fact"><div class="fact-label">Attack tool</div><div class="fact-value">Phone camera / key kiosk (~$3)</div></div>
+      <div class="fact"><div class="fact-label">Time to execute</div><div class="fact-value">Minutes</div></div>
+      <div class="fact"><div class="fact-label">Skill required</div><div class="fact-value">Low</div></div>
+      <div class="fact"><div class="fact-label">Detection risk</div><div class="fact-value">Very low (a copy leaves no trace)</div></div>
+      <div class="fact"><div class="fact-label">Alert generated</div><div class="fact-value">None</div></div>
+    </div>
+
+    <div class="explainer">
+      <div class="explainer-prose">
+        <h2>How the weakness works</h2>
+        <p>
+          A pin-tumbler key is just a shape. The depth of each cut is one of a handful of standard
+          values, so a clear photo of a key, from a desk, a lanyard, or a glass-front cabinet, gives
+          away its <strong>bitting</strong>, and a key can be cut from those numbers alone. On a
+          common, <strong>unrestricted keyway</strong> the blank is sold everywhere, so a copy can be
+          made at any hardware store or self-service kiosk with no questions asked.
+        </p>
+        <p>
+          The second failure is <strong>accountability</strong>. Keys are issued and never returned,
+          passed between staff, or lost with no way to know which doors are exposed. A clear key box
+          in a reception area makes it worse: it shows an outsider exactly which keys exist and, if
+          the tags are labeled, which door each one opens.
+        </p>
+        <p>
+          The third is <strong>master-key sprawl</strong>. A large master system means one lost key
+          can open a whole floor, and a change key plus access to one lock can be worked, cut by cut,
+          into the master that opens everything above it. Because a copied or escalated key is
+          indistinguishable from a real one, <strong>nothing alarms and nothing is logged</strong>.
+        </p>
+        <div class="attack-steps">
+          <div class="attack-step"><span class="step-num">01</span><span class="step-text">Attacker gets a look at a key: on a lanyard, on a desk, in a clear-front cabinet in the lobby, or in a photo someone posted.</span></div>
+          <div class="attack-step"><span class="step-num">02</span><span class="step-text">The <strong>bitting is read from the image</strong> and the keyway identified. On an unrestricted keyway the blank is available anywhere.</span></div>
+          <div class="attack-step"><span class="step-num">03</span><span class="step-text">A <strong>duplicate is cut</strong> at a kiosk or by code, or a change key is escalated toward the master by testing one cut at a time in a single lock.</span></div>
+          <div class="attack-step"><span class="step-num">04</span><span class="step-text">The copy opens the door like the original. <strong>No forced entry, no log, and no lock was changed</strong>, so the exposure persists until someone rekeys.</span></div>
+        </div>
+        <div class="warning-box">
+          <strong>Field note:</strong> Walk your front desk and look at what a visitor can see. A
+          clear key box with labeled tags, or a ring of keys sitting on the counter, is a copy waiting
+          to happen. Restrict the keyway, put the keys behind an authenticated cabinet, and you have
+          closed most of this in one afternoon.
+        </div>
+      </div>
+
+      <div class="attack-visual">
+        <div class="av-header">
+          <span class="av-title">How it happens</span>
+          <span class="av-state-label" id="state-label" style="background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)">Keys in view</span>
+        </div>
+        <div class="av-stage">
+          <svg id="diagram" viewBox="0 0 360 280" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid10" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d6dde7" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="360" height="280" fill="url(#grid10)"/>
+
+            <!-- Counter / public side -->
+            <rect x="0" y="236" width="360" height="44" fill="#eef2f7" stroke="#d6dde7" stroke-width="0.5"/>
+            <text x="180" y="262" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">RECEPTION COUNTER (public side)</text>
+
+            <!-- Clear-front key cabinet -->
+            <rect x="40" y="40" width="150" height="180" rx="4" fill="#e3e9f1" stroke="#9aa6b8" stroke-width="1.5"/>
+            <rect id="glass" x="48" y="48" width="134" height="164" rx="2" fill="rgba(122,171,248,0.12)" stroke="rgba(122,171,248,0.5)" stroke-width="1"/>
+            <text x="115" y="34" font-family="IBM Plex Mono, monospace" font-size="7" fill="#7a869b" text-anchor="middle">clear-front key box</text>
+            <!-- hooks with keys -->
+            <g fill="#c4ccd8" stroke="#9aa6b8" stroke-width="1">
+              <circle cx="70" cy="70" r="6"/><rect x="68" y="76" width="4" height="22"/>
+              <circle cx="100" cy="70" r="6"/><rect x="98" y="76" width="4" height="22"/>
+              <circle cx="130" cy="70" r="6"/><rect x="128" y="76" width="4" height="22"/>
+              <circle cx="160" cy="70" r="6"/><rect x="158" y="76" width="4" height="22"/>
+              <circle cx="70" cy="120" r="6"/><rect x="68" y="126" width="4" height="22"/>
+              <circle cx="100" cy="120" r="6"/><rect x="98" y="126" width="4" height="22"/>
+              <circle cx="130" cy="120" r="6"/><rect x="128" y="126" width="4" height="22"/>
+            </g>
+            <!-- Target key (highlighted in state 1/2) -->
+            <g id="target-key">
+              <circle cx="160" cy="120" r="6" fill="#c4ccd8" stroke="#9aa6b8" stroke-width="1"/>
+              <rect x="158" y="126" width="4" height="22" fill="#c4ccd8" stroke="#9aa6b8" stroke-width="1"/>
+            </g>
+            <!-- labeled tags -->
+            <text x="70" y="108" font-family="IBM Plex Mono, monospace" font-size="5.5" fill="#7a869b" text-anchor="middle">IDF-2</text>
+            <text x="100" y="108" font-family="IBM Plex Mono, monospace" font-size="5.5" fill="#7a869b" text-anchor="middle">RM 114</text>
+            <text x="160" y="158" font-family="IBM Plex Mono, monospace" font-size="5.5" fill="#7a869b" text-anchor="middle">SERVER</text>
+
+            <!-- Attacker with phone (state 1+) -->
+            <g id="attacker-group" opacity="0">
+              <circle cx="262" cy="110" r="10" fill="none" stroke="#586780" stroke-width="1.5"/>
+              <line x1="262" y1="120" x2="262" y2="160" stroke="#586780" stroke-width="1.5"/>
+              <line x1="262" y1="132" x2="238" y2="122" stroke="#586780" stroke-width="1.5"/>
+              <rect x="226" y="114" width="12" height="18" rx="2" fill="#e3e9f1" stroke="#c9821c" stroke-width="1.5"/>
+              <path d="M 226 120 L 190 118" stroke="#c9821c" stroke-width="1" stroke-dasharray="3 2"/>
+              <text x="262" y="180" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c" text-anchor="middle">photo from the lobby</text>
+            </g>
+
+            <!-- Decoded bitting callout (state 1+) -->
+            <g id="bitting-group" opacity="0">
+              <rect x="206" y="40" width="120" height="44" rx="4" fill="rgba(234,148,45,0.12)" stroke="rgba(234,148,45,0.5)" stroke-width="1"/>
+              <text x="266" y="56" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c" text-anchor="middle">bitting read from image</text>
+              <text x="266" y="74" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9821c" text-anchor="middle" font-weight="600">3 5 2 6 4 · SC1</text>
+            </g>
+
+            <!-- Duplicate key + result (state 2) -->
+            <g id="success-group" opacity="0">
+              <rect x="198" y="196" width="146" height="34" rx="4" fill="rgba(220,50,47,0.15)" stroke="rgba(220,50,47,0.4)" stroke-width="1"/>
+              <text x="271" y="211" font-family="IBM Plex Mono, monospace" font-size="9" fill="#cf3f31" text-anchor="middle" font-weight="500">DUPLICATE CUT</text>
+              <text x="271" y="223" font-family="IBM Plex Mono, monospace" font-size="6" fill="#cf3f31" text-anchor="middle" opacity="0.8">opens the server room · no record</text>
+            </g>
+          </svg>
+        </div>
+        <div class="av-caption" id="av-caption">A clear-front key cabinet at reception. Every key, and the labeled tag that names its door, is in plain view of anyone standing at the counter.</div>
+        <div class="av-controls">
+          <button class="av-btn" id="btn-prev" disabled onclick="changeState(-1)">← Prev</button>
+          <div class="av-dots">
+            <button class="av-dot active" onclick="goState(0)"></button>
+            <button class="av-dot" onclick="goState(1)"></button>
+            <button class="av-dot" onclick="goState(2)"></button>
+          </div>
+          <button class="av-btn" id="btn-next" onclick="changeState(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top: 52px;">
+
+    <div class="section-header">
+      <div class="section-label">Mitigation framework</div>
+      <div class="section-title">How to defend against this</div>
+      <p class="section-desc">Four layers, strongest first. A restricted keyway makes the copy hard to get, an authenticated cabinet makes every key accountable, keeping keys out of sight denies the photo, and a disciplined master system limits what any one key can do.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Category:</span>
+      <button class="filter-btn active" data-mit-filter="all">All</button>
+      <button class="filter-btn" data-mit-filter="tech">Hardware</button>
+      <button class="filter-btn" data-mit-filter="policy">Operational</button>
+      <button class="filter-btn" data-mit-filter="phys">Physical</button>
+    </div>
+
+    <div class="card-grid" id="mit-grid">
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Use a restricted keyway</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">If the blank cannot be bought, a photo of the key is not enough. This is the fix that makes the kiosk copy go away.</p>
+        <div class="mit-points">
+          <div class="mit-point">Move secured doors to a patented, restricted keyway where blanks are sold only to the registered owner through an authorized dealer, and duplication requires a signature on file.</div>
+          <div class="mit-point">Prefer a UL 437 or ANSI/BHMA A156.30 listed high-security cylinder so the same change also buys resistance to picking, bumping, and drilling.</div>
+          <div class="mit-point">Know the patent date. Legal blank control ends when the patent expires, so plan the next keyway generation before the old one goes generic.</div>
+          <div class="mit-point">Stamp keys "Do Not Duplicate" only as a reminder, never as a control. It is not enforceable on an open keyway.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="policy">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Sign every key out</div>
+          <span class="cat-badge cat-policy">Operational</span>
+        </div>
+        <p class="mit-card-desc">A key you cannot account for is a key you have to assume is copied. Make issue, return, and loss visible.</p>
+        <div class="mit-points">
+          <div class="mit-point">Keep shared and high-value keys in an electronic key cabinet that authenticates the user by PIN, card, or fingerprint and logs every removal and return by name and time.</div>
+          <div class="mit-point">Set return-by times and alert on overdue keys, so a key that walks out at five o'clock does not sit unnoticed until Monday.</div>
+          <div class="mit-point">Keep a single key register of who holds what, review it on the door-audit cadence, and recover keys at offboarding before the last paycheck.</div>
+          <div class="mit-point">Treat a lost key to a restricted system as a rekey event for the doors it opened, not as a paperwork event.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="phys">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Keep keys out of sight</div>
+          <span class="cat-badge cat-phys">Physical</span>
+        </div>
+        <p class="mit-card-desc">No view of the key means no photo to decode and no map of which key opens what.</p>
+        <div class="mit-points">
+          <div class="mit-point">Never mount a clear-front key box where the public can see it. Use an opaque, locked cabinet inside secured space, not at reception.</div>
+          <div class="mit-point">Label tags with a code from the key register, not the door name, so a glimpse of the board does not tell an outsider which hook opens the server room.</div>
+          <div class="mit-point">Keep working keys off lanyards, desks, and counters in public areas, and brief staff that a key in a photo is a key that can be cut.</div>
+          <div class="mit-point">Store spare and construction keys the same way. A contractor's box on a truck is part of your key system too.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Design the master-key system</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">Limit what any one key, or any one escalation, can reach. A flat, sprawling master system turns a small loss into a building-wide one.</p>
+        <div class="mit-points">
+          <div class="mit-point">Keep the number of master levels small and issue top-level masters to as few people as you can name, with each one signed out like any other key.</div>
+          <div class="mit-point">Put high-security areas such as server rooms, records, and cash on their own keyway or their own system, so no general master and no escalated change key reaches them.</div>
+          <div class="mit-point">Have the system designed and recorded by a locksmith following ANSI/BHMA A156.28, and keep the bitting records themselves under the same control as the keys.</div>
+          <div class="mit-point">Where a door matters, consider electronic access instead: a credential you can revoke and log beats a key you can only rekey.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider" style="margin-top: 44px;">
+
+    <div class="section-header">
+      <div class="section-label">Vetted hardware &amp; standards</div>
+      <div class="section-title">Reference Technology</div>
+      <p class="section-desc">Real, current hardware and standards that close this attack, strongest first. Open any card for the data sheet, a link to the manufacturer, and field notes from people who have deployed it. Add your own.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Type:</span>
+      <button class="filter-btn active" data-prod-filter="all">All</button>
+      <button class="filter-btn" data-prod-filter="cabinet">Key cabinets</button>
+      <button class="filter-btn" data-prod-filter="cylinder">Cylinders</button>
+      <button class="filter-btn" data-prod-filter="box">Key boxes</button>
+      <button class="filter-btn" data-prod-filter="standard">Standards</button>
+    </div>
+
+    <div class="card-grid" id="prod-grid" style="padding-bottom: 80px;">
+      </div>
+
+  </main>
+
+  <footer class="page-wrap">
+    <div class="site-footer">
+      <span class="footer-brand">Common Physical Security Controls</span>
+      <span>CPSC-010 · Key control failures</span>
+      <a href="https://pinerisk.com" class="footer-link">pinerisk.com →</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const states = [
+      {
+        label: 'Keys in view', labelStyle: 'background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)',
+        caption: 'A clear-front key cabinet at reception. Every key, and the labeled tag that names its door, is in plain view of anyone standing at the counter.',
+        setup(svg) {
+          svg.getElementById('attacker-group').style.opacity = '0';
+          svg.getElementById('bitting-group').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('glass').setAttribute('stroke','rgba(122,171,248,0.5)');
+          svg.getElementById('target-key').setAttribute('opacity','1');
+        }
+      },
+      {
+        label: 'Bitting read', labelStyle: 'background:var(--high-bg);color:var(--high-text);border:1px solid var(--high-border)',
+        caption: 'A visitor photographs the key tagged SERVER from the public side. The cut depths are read from the image and the common keyway is identified. No contact with the key was needed.',
+        setup(svg) {
+          svg.getElementById('attacker-group').style.opacity = '1';
+          svg.getElementById('bitting-group').style.opacity = '1';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('glass').setAttribute('stroke','#c9821c');
+        }
+      },
+      {
+        label: 'Duplicate cut', labelStyle: 'background:var(--critical-bg);color:var(--critical-text);border:1px solid var(--critical-border)',
+        caption: 'A key is cut to those numbers on an off-the-shelf blank. It opens the server room exactly like the original, nothing is logged, and the lock stays exposed until someone rekeys it.',
+        setup(svg) {
+          svg.getElementById('attacker-group').style.opacity = '0.4';
+          svg.getElementById('bitting-group').style.opacity = '0.6';
+          svg.getElementById('success-group').style.opacity = '1';
+          svg.getElementById('glass').setAttribute('stroke','#cf3f31');
+        }
+      }
+    ];
+
+    let currentState = 0;
+    const svg = document.getElementById('diagram');
+    function renderState(i) {
+      states[i].setup(svg);
+      document.getElementById('av-caption').textContent = states[i].caption;
+      document.getElementById('state-label').textContent = states[i].label;
+      document.getElementById('state-label').style.cssText = states[i].labelStyle;
+      document.getElementById('btn-prev').disabled = i === 0;
+      document.getElementById('btn-next').disabled = i === states.length - 1;
+      document.querySelectorAll('.av-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    function changeState(dir) { currentState = Math.max(0, Math.min(states.length - 1, currentState + dir)); renderState(currentState); }
+    function goState(i) { currentState = i; renderState(i); }
+
+    document.querySelectorAll('[data-mit-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mit-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.mitFilter;
+        document.querySelectorAll('#mit-grid .mit-card').forEach(c => { c.style.display = f === 'all' || c.dataset.mitCat === f ? '' : 'none'; });
+      });
+    });
+
+    // ---- Reference technology ----
+    const PRODUCTS = [
+    ];
+    CPSC.initProducts({ gridId: 'prod-grid', products: PRODUCTS });
+  </script>
+
+</body>
+</html>
