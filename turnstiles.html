@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPSC-011: Turnstile and Mantrap Bypass | CPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">CPSC</span>
+      <span class="logo-word">Common Physical Security Controls</span>
+    </a>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+      <a href="about.html#contribute" class="btn-cta">Contribute</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+
+    <section class="vuln-hero">
+      <div class="breadcrumb">
+        <a href="index.html">CPSC Library</a>
+        <span>/</span>
+        <span>CPSC-011</span>
+      </div>
+      <div class="vuln-meta-row">
+        <span class="card-number">CPSC-011</span>
+        <span class="severity-badge sev-high">High</span>
+        <span class="cat-badge cat-tech">Hardware upgrade</span>
+        <span class="cat-badge cat-policy">Personnel</span>
+      </div>
+      <h1>Turnstile and mantrap bypass</h1>
+      <p class="lead">
+        A lobby turnstile is only as good as the gap it leaves. Waist-high lanes get jumped or
+        crawled under, optical lanes get tailgated by a second person inside the open window of one
+        badge, and a mantrap gets defeated by two people stepping in together or by a hand on the
+        free-egress button. Each of these defeats the credential without ever presenting one, and in
+        a busy lobby most of them look like ordinary foot traffic.
+      </p>
+    </section>
+
+    <div class="fast-facts">
+      <div class="fact"><div class="fact-label">Attack tool</div><div class="fact-value">None, or a second person</div></div>
+      <div class="fact"><div class="fact-label">Time to execute</div><div class="fact-value">1–3 seconds</div></div>
+      <div class="fact"><div class="fact-label">Skill required</div><div class="fact-value">Minimal</div></div>
+      <div class="fact"><div class="fact-label">Detection risk</div><div class="fact-value">Low to medium (optical lanes alarm)</div></div>
+      <div class="fact"><div class="fact-label">Alert generated</div><div class="fact-value">Tailgate alarm only, if configured</div></div>
+    </div>
+
+    <div class="explainer">
+      <div class="explainer-prose">
+        <h2>How the weakness works</h2>
+        <p>
+          Entrance control comes in grades, and each grade has a known hole. A <strong>tripod or
+          waist-high turnstile</strong> stops a polite person and nobody else: it is stepped over or
+          ducked under in a second. A <strong>barrier-free optical lane</strong> has no barrier at all,
+          so it can only sound an alarm after someone walks through. A <strong>speed gate with
+          barriers</strong> holds for the time it takes one badge holder to pass, and a second person
+          who stays close, in step, slips through inside that same open window.
+        </p>
+        <p>
+          Every lane is also only as good as what watches it. Tailgate alarms that nobody responds to
+          become background noise, and a lane placed out of the guard's sightline can be worked without
+          anyone looking up.
+        </p>
+        <p>
+          <strong>Mantraps and interlocked vestibules</strong> fail in their own ways. Two people can
+          step in together and pass as one, or a person inside can hold the door for the person behind.
+          The free-egress button that code requires on the secure side becomes the bypass when it can be
+          reached, or waved at, from the wrong side, or when a secure-side door is left unwatched and
+          opened from inside for someone waiting outside.
+        </p>
+        <div class="attack-steps">
+          <div class="attack-step"><span class="step-num">01</span><span class="step-text">Attacker picks the lane and the moment: a waist-high or barrier-free lane, or a speed gate at shift change when people are moving in a stream.</span></div>
+          <div class="attack-step"><span class="step-num">02</span><span class="step-text">They <strong>vault or duck the low lane</strong>, or <strong>follow a badge holder closely</strong> so the barriers see one movement and stay open.</span></div>
+          <div class="attack-step"><span class="step-num">03</span><span class="step-text">On a mantrap, two enter as one, or a hand reaches the <strong>egress button</strong> or a held door on the secure side.</span></div>
+          <div class="attack-step"><span class="step-num">04</span><span class="step-text">They are inside. <strong>No credential was read for them</strong>, and unless the lane raised and someone acted on a tailgate alarm, the event looks like normal traffic.</span></div>
+        </div>
+        <div class="warning-box">
+          <strong>Field note:</strong> Stand at your own lobby lane for ten minutes at 8:50 in the
+          morning and count the pairs who go through on one badge. Then ask who saw the alarm. That
+          number is the control's real strength, whatever the brochure says.
+        </div>
+      </div>
+
+      <div class="attack-visual">
+        <div class="av-header">
+          <span class="av-title">How it happens</span>
+          <span class="av-state-label" id="state-label" style="background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)">Lane closed</span>
+        </div>
+        <div class="av-stage">
+          <svg id="diagram" viewBox="0 0 360 280" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid11" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d6dde7" stroke-width="0.5"/>
+              </pattern>
+              <marker id="arrow-amber11" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#c9821c"/>
+              </marker>
+            </defs>
+            <rect width="360" height="280" fill="url(#grid11)"/>
+            <text x="180" y="18" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">PLAN VIEW OF ONE SPEED-GATE LANE</text>
+
+            <!-- Public / secure labels -->
+            <text x="40" y="150" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle" transform="rotate(-90 40 150)">PUBLIC SIDE</text>
+            <text x="322" y="150" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle" transform="rotate(90 322 150)">SECURE SIDE</text>
+
+            <!-- Lane cabinets (top and bottom) -->
+            <rect x="90" y="60" width="180" height="26" rx="3" fill="#e3e9f1" stroke="#9aa6b8" stroke-width="1.5"/>
+            <rect x="90" y="214" width="180" height="26" rx="3" fill="#e3e9f1" stroke="#9aa6b8" stroke-width="1.5"/>
+            <text x="180" y="77" font-family="IBM Plex Mono, monospace" font-size="7" fill="#7a869b" text-anchor="middle">cabinet with IR sensor array</text>
+            <!-- Sensor beams across lane -->
+            <g stroke="rgba(122,171,248,0.35)" stroke-width="1" stroke-dasharray="2 3">
+              <line x1="110" y1="86" x2="110" y2="214"/><line x1="140" y1="86" x2="140" y2="214"/><line x1="170" y1="86" x2="170" y2="214"/><line x1="200" y1="86" x2="200" y2="214"/><line x1="230" y1="86" x2="230" y2="214"/>
+            </g>
+            <!-- Reader on entry -->
+            <rect x="96" y="90" width="14" height="10" rx="2" fill="#dbe3ee" stroke="#9aa6b8" stroke-width="1"/>
+            <text x="103" y="112" font-family="IBM Plex Mono, monospace" font-size="6" fill="#7a869b" text-anchor="middle">reader</text>
+
+            <!-- Barriers (glass wings) at lane midpoint; rotate open -->
+            <g id="barrier-top" transform-origin="196 86">
+              <rect x="194" y="86" width="4" height="60" rx="1" fill="rgba(122,171,248,0.35)" stroke="#2f74c0" stroke-width="1.2"/>
+            </g>
+            <g id="barrier-bot" transform-origin="196 214">
+              <rect x="194" y="154" width="4" height="60" rx="1" fill="rgba(122,171,248,0.35)" stroke="#2f74c0" stroke-width="1.2"/>
+            </g>
+            <text x="196" y="252" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#2f74c0" text-anchor="middle">barriers</text>
+
+            <!-- Person A (badge holder) -->
+            <g id="person-a">
+              <circle cx="120" cy="150" r="9" fill="rgba(13,148,136,0.15)" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="120" y="153" font-family="IBM Plex Mono, monospace" font-size="7" fill="#0d9488" text-anchor="middle">A</text>
+            </g>
+            <!-- Person B (tailgater) -->
+            <g id="person-b" opacity="0">
+              <circle cx="88" cy="150" r="9" fill="rgba(234,148,45,0.15)" stroke="#c9821c" stroke-width="1.5"/>
+              <text x="88" y="153" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c" text-anchor="middle">B</text>
+            </g>
+            <!-- Motion arrow -->
+            <line id="move-arrow" x1="132" y1="150" x2="176" y2="150" stroke="#c9821c" stroke-width="1.5" marker-end="url(#arrow-amber11)" opacity="0"/>
+
+            <!-- Result overlay -->
+            <g id="success-group" opacity="0">
+              <rect x="96" y="164" width="150" height="30" rx="4" fill="rgba(220,50,47,0.15)" stroke="rgba(220,50,47,0.4)" stroke-width="1"/>
+              <text x="171" y="177" font-family="IBM Plex Mono, monospace" font-size="9" fill="#cf3f31" text-anchor="middle" font-weight="500">TWO IN, ONE BADGE</text>
+              <text x="171" y="188" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#cf3f31" text-anchor="middle" opacity="0.8">lane saw one movement · no alarm</text>
+            </g>
+          </svg>
+        </div>
+        <div class="av-caption" id="av-caption">A speed-gate lane at rest. The glass barriers are closed, the sensor array watches the lane, and the reader waits for a credential.</div>
+        <div class="av-controls">
+          <button class="av-btn" id="btn-prev" disabled onclick="changeState(-1)">← Prev</button>
+          <div class="av-dots">
+            <button class="av-dot active" onclick="goState(0)"></button>
+            <button class="av-dot" onclick="goState(1)"></button>
+            <button class="av-dot" onclick="goState(2)"></button>
+          </div>
+          <button class="av-btn" id="btn-next" onclick="changeState(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top: 52px;">
+
+    <div class="section-header">
+      <div class="section-label">Mitigation framework</div>
+      <div class="section-title">How to defend against this</div>
+      <p class="section-desc">Five layers, strongest first. Match the barrier to the point so it cannot be climbed or ducked, make the lane detect and stop a second body, put a person where the lane can be seen, harden the mantrap and its egress, and make every tailgate an event someone acts on.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Category:</span>
+      <button class="filter-btn active" data-mit-filter="all">All</button>
+      <button class="filter-btn" data-mit-filter="tech">Hardware</button>
+      <button class="filter-btn" data-mit-filter="people">Personnel</button>
+      <button class="filter-btn" data-mit-filter="phys">Physical</button>
+      <button class="filter-btn" data-mit-filter="detect">Detection</button>
+    </div>
+
+    <div class="card-grid" id="mit-grid">
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Match the barrier to the point</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">A lane that can be jumped or ducked is a lane that keeps out only the honest. Choose the grade by who is watching and what sits behind it.</p>
+        <div class="mit-points">
+          <div class="mit-point">Use a full-height turnstile or a security portal at unmanned points, perimeter fences, and after-hours entrances. There is nothing to climb over or crawl under.</div>
+          <div class="mit-point">In a staffed lobby, use a speed gate with tall barriers, at chest height or above, so vaulting is not a casual move and a crawl trips the low sensors.</div>
+          <div class="mit-point">Treat a barrier-free optical lane as detection only. It counts and alarms; it stops nobody, so it belongs only where a guard will act on every alarm.</div>
+          <div class="mit-point">Retire tripod and waist-high turnstiles from any point that protects something, or pair them with a guard who is actually watching.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Detect and stop the second body</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">Tailgating is the everyday bypass. The lane has to tell one person from two and close on the second.</p>
+        <div class="mit-points">
+          <div class="mit-point">Specify a dense sensor array with tailgate, crawl, and jump detection, and set the lane to close the barriers and alarm on a second body, not just to log it.</div>
+          <div class="mit-point">Where one-person-at-a-time must be enforced, use a security portal or revolving door with overhead stereo sensing that rejects two occupants and returns them to the start.</div>
+          <div class="mit-point">Tune the open window to the shortest interval that passes one person, and know the limits: two people in step or a large carried object can still fool a beam array.</div>
+          <div class="mit-point">On a swing door that must stay a swing door, add an overhead tailgate detector that counts bodies per valid badge and alarms on the second.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="people">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Put a person on the lane</div>
+          <span class="cat-badge cat-policy">Personnel</span>
+        </div>
+        <p class="mit-card-desc">Every lane short of a full-height turnstile assumes someone will see the vault and respond to the alarm. Make that true.</p>
+        <div class="mit-points">
+          <div class="mit-point">Place the guard or reception post with a direct sightline down every lane, and arrange the lobby so a bypass is done in front of them, not around a corner.</div>
+          <div class="mit-point">Give officers a script and the authority to stop and re-badge anyone who came through on someone else's credential, and make it routine rather than confrontational.</div>
+          <div class="mit-point">Build the culture: no holding the gate, no piggybacking, and staff who report it. A lane that everyone tailgates through is a lane that no longer exists.</div>
+          <div class="mit-point">Where a post is not justified around the clock, drop to a full-height turnstile or portal for the unstaffed hours instead of leaving a speed gate unwatched.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="phys">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Harden the mantrap and its egress</div>
+          <span class="cat-badge cat-phys">Physical</span>
+        </div>
+        <p class="mit-card-desc">An interlock only works if both doors are never open at once and only one person is inside. Design for both.</p>
+        <div class="mit-points">
+          <div class="mit-point">Interlock the doors so the second cannot release until the first is closed and latched, with a door-position contact on each, and alarm on any override.</div>
+          <div class="mit-point">Add occupancy sensing, a floor mat or overhead sensor, so the inner door will not release with two people in the vestibule.</div>
+          <div class="mit-point">Mount the code-required egress release well inside the secure side, out of reach and out of wave range of anyone in the vestibule or outside, and shield it (see CPSC-006).</div>
+          <div class="mit-point">Monitor and alarm every secure-side door that leads back into the lobby, so a door held open from inside for someone waiting is an event, not a courtesy.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="detect">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Alarm triggers for a bypass</div>
+          <span class="cat-badge cat-detect">Detection</span>
+        </div>
+        <p class="mit-card-desc">Where the barrier alone is not enough, make every bypass loud, seen, and reviewable.</p>
+        <div class="mit-points">
+          <div class="mit-point">Route tailgate, crawl, and jump alarms to the guard post and the monitoring center as events to act on, and audit how many are answered.</div>
+          <div class="mit-point">Correlate lane events with the access system: alarm on two bodies per badge, on a lane forced open, and on a secure-side door opened with no matching credential.</div>
+          <div class="mit-point">Cover each lane and mantrap with a camera framed to show both the badge reader and the barrier, so a review shows who badged and who followed.</div>
+          <div class="mit-point">Trend the alarms by lane and hour. A lane that alarms every morning at 8:50 is telling you where the barrier or the post is wrong.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider" style="margin-top: 44px;">
+
+    <div class="section-header">
+      <div class="section-label">Vetted hardware &amp; standards</div>
+      <div class="section-title">Reference Technology</div>
+      <p class="section-desc">Real, current hardware and standards that close this attack, strongest first. Open any card for the data sheet, a link to the manufacturer, and field notes from people who have deployed it. Add your own.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Type:</span>
+      <button class="filter-btn active" data-prod-filter="all">All</button>
+      <button class="filter-btn" data-prod-filter="fullheight">Full-height</button>
+      <button class="filter-btn" data-prod-filter="speedgate">Speed gates</button>
+      <button class="filter-btn" data-prod-filter="portal">Portals</button>
+      <button class="filter-btn" data-prod-filter="sensor">Sensors</button>
+      <button class="filter-btn" data-prod-filter="standard">Standards</button>
+    </div>
+
+    <div class="card-grid" id="prod-grid" style="padding-bottom: 80px;">
+      </div>
+
+  </main>
+
+  <footer class="page-wrap">
+    <div class="site-footer">
+      <span class="footer-brand">Common Physical Security Controls</span>
+      <span>CPSC-011 · Turnstile and mantrap bypass</span>
+      <a href="https://pinerisk.com" class="footer-link">pinerisk.com →</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const states = [
+      {
+        label: 'Lane closed', labelStyle: 'background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)',
+        caption: 'A speed-gate lane at rest. The glass barriers are closed, the sensor array watches the lane, and the reader waits for a credential.',
+        setup(svg) {
+          svg.getElementById('barrier-top').setAttribute('transform','rotate(0)');
+          svg.getElementById('barrier-bot').setAttribute('transform','rotate(0)');
+          svg.getElementById('person-a').setAttribute('transform','translate(0,0)');
+          svg.getElementById('person-b').style.opacity = '0';
+          svg.getElementById('person-b').setAttribute('transform','translate(0,0)');
+          svg.getElementById('move-arrow').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '0';
+        }
+      },
+      {
+        label: 'Valid badge', labelStyle: 'background:var(--high-bg);color:var(--high-text);border:1px solid var(--high-border)',
+        caption: 'Person A badges and the barriers swing open for one passage. Person B closes up behind, a step away, inside the same open window.',
+        setup(svg) {
+          svg.getElementById('barrier-top').setAttribute('transform','rotate(-70)');
+          svg.getElementById('barrier-bot').setAttribute('transform','rotate(70)');
+          svg.getElementById('person-a').setAttribute('transform','translate(40,0)');
+          svg.getElementById('person-b').style.opacity = '1';
+          svg.getElementById('person-b').setAttribute('transform','translate(30,0)');
+          svg.getElementById('move-arrow').style.opacity = '1';
+          svg.getElementById('success-group').style.opacity = '0';
+        }
+      },
+      {
+        label: 'Tailgated', labelStyle: 'background:var(--critical-bg);color:var(--critical-text);border:1px solid var(--critical-border)',
+        caption: 'Both pass before the barriers close. The sensor array saw one continuous movement, so no tailgate alarm fires. One badge, two people on the secure side.',
+        setup(svg) {
+          svg.getElementById('barrier-top').setAttribute('transform','rotate(-70)');
+          svg.getElementById('barrier-bot').setAttribute('transform','rotate(70)');
+          svg.getElementById('person-a').setAttribute('transform','translate(150,0)');
+          svg.getElementById('person-b').style.opacity = '1';
+          svg.getElementById('person-b').setAttribute('transform','translate(150,0)');
+          svg.getElementById('move-arrow').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '1';
+        }
+      }
+    ];
+
+    let currentState = 0;
+    const svg = document.getElementById('diagram');
+    function renderState(i) {
+      states[i].setup(svg);
+      document.getElementById('av-caption').textContent = states[i].caption;
+      document.getElementById('state-label').textContent = states[i].label;
+      document.getElementById('state-label').style.cssText = states[i].labelStyle;
+      document.getElementById('btn-prev').disabled = i === 0;
+      document.getElementById('btn-next').disabled = i === states.length - 1;
+      document.querySelectorAll('.av-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    function changeState(dir) { currentState = Math.max(0, Math.min(states.length - 1, currentState + dir)); renderState(currentState); }
+    function goState(i) { currentState = i; renderState(i); }
+
+    document.querySelectorAll('[data-mit-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mit-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.mitFilter;
+        document.querySelectorAll('#mit-grid .mit-card').forEach(c => { c.style.display = f === 'all' || c.dataset.mitCat === f ? '' : 'none'; });
+      });
+    });
+
+    // ---- Reference technology ----
+    const PRODUCTS = [
+    ];
+    CPSC.initProducts({ gridId: 'prod-grid', products: PRODUCTS });
+  </script>
+
+</body>
+</html>
