@@ -191,7 +191,7 @@
         <div class="mit-points">
           <div class="mit-point">Fit a keyed-removable center mullion. It fills the seam, gives each rim device a solid strike, and still comes out with one key turn when the full width is needed.</div>
           <div class="mit-point">Where a mullion will not work, fit an overlapping security astragal on the active leaf so the seam is covered by steel, not open air.</div>
-          <div class="mit-point">Add a door coordinator so the inactive leaf always closes first and the astragal actually seats instead of hanging over an open gap.</div>
+          <div class="mit-point">Pair an overlapping astragal with a door coordinator, and put a mortise device on the astragal leaf and the vertical-rod device on the other, so either push still opens the pair. NFPA 80 bars any astragal that inhibits free use of either leaf.</div>
           <div class="mit-point">Verify the finished seam in the field. An astragal set with a visible gap, or a mullion left out after a delivery, is exactly the opening the tool needs.</div>
         </div>
       </div>
@@ -204,7 +204,7 @@
         <p class="mit-card-desc">If the tool does reach in, leave it nothing to grab. Concealed hardware keeps the working parts inside the leaf.</p>
         <div class="mit-points">
           <div class="mit-point">Specify concealed vertical rod exit devices. The rods and the top and bottom latches live inside the door, so there is nothing exposed at the seam to lift or push.</div>
-          <div class="mit-point">Avoid surface vertical rods and exposed bottom latches on any pair an outsider can reach. They are the easiest target for a tool worked into the gap.</div>
+          <div class="mit-point">Avoid surface vertical rods and exposed bottom latches on any pair an outsider can reach, and do not spec a less-bottom-rod (LBR) device on an exterior pair. Keep the top and bottom latches, both concealed.</div>
           <div class="mit-point">Choose a push pad that sits close to the door face and offers little for a hook to catch behind, and make sure the dogging feature is not left engaged.</div>
           <div class="mit-point">Where the pair is access-controlled, release on a credential with electric latch retraction rather than leaving the mechanical bar as the only thing between the gap and the latch.</div>
         </div>
@@ -358,25 +358,65 @@
         tags: ['Center mullion', 'Keyed removable', 'Fire-rated'],
         specs: [['Material','Steel mullion'],['Height','87" (other lengths available)'],['Fire rating','UL listed A/B label, up to 3 hours'],['Strike prep','Two 499F or 268 strikes (KR9954)'],['Finish','689 aluminum / 695 dark bronze']],
         comments: [] },
+      { cat: 'door', maker: 'Zero International / Allegion', name: '#43 Security Astragal',
+        type: 'Thru-bolted steel security meeting-stile astragal',
+        image: 'https://www.trudoor.com/cdn/shop/files/Zero-43-Meeting-Stile-Astragal.jpg',
+        datasheet: 'https://us.allegion.com/content/dam/allegion-us-2/web-files/zero/information-documents/Zero_43_data_sheet_112786.pdf',
+        productUrl: 'https://us.allegion.com/en/products/brands/zero-international/perimeter-seals.html',
+        blurb: 'A 2-1/4 inch wide steel or stainless astragal that surface-mounts to the active leaf and overlaps the center seam, fastened with 1/4-20 thru-bolts so it cannot be backed out from outside. Zero sells it specifically as a security meeting stile to resist tampering, prying, and manipulation, and it is UL 10C fire-rated.',
+        defeats: 'A rigid steel plate overlapping the full height of the seam leaves no open slot for a flat hooked tool to enter, so it cannot reach the push bar or a rod. Thru-bolting means the plate cannot be pried loose or unscrewed from the attack side.',
+        tags: ['Security astragal', 'Thru-bolted', 'Steel'],
+        specs: [['Width','2.250" (57 mm)'],['Projection','0.531" from door face'],['Fasteners','1/4-20 x 1" thru-bolts'],['Finishes','SP steel primed; STST stainless'],['Rating','UL 10C fire; 84" and 96" stock, field-cut']],
+        comments: [] },
       { cat: 'door', maker: 'Pemko / Assa Abloy', name: '355CS Overlapping Astragal',
         type: 'Overlapping meeting-stile astragal with seal',
         image: 'https://www.trudoor.com/cdn/shop/files/355CS-T-Shaped-Astragal-with-Silicone-Insert.jpg?crop=center&height=440&v=1736479209&width=440',
         datasheet: 'https://www.trudoor.com/cdn/shop/files/Pemko-355S-Cut-Sheet.pdf?v=6921434685516932262',
         productUrl: 'https://www.pemko.com/en/products/astragals-meeting-stiles/t-overlapping-and-security-astragals/product-details.aehpdp-355-series-ag_pemko_302334',
-        blurb: 'A T-shaped aluminum astragal with a silicone seal that overlaps the meeting stile of a pair, closing the seam against smoke, light, and drafts. The overlap also physically covers the gap between the two leaves.',
-        defeats: 'The overlapping profile bridges the seam so a flat tool cannot be slid between the leaves to reach the bar. Pair it with a coordinator so the overlap always seats.',
+        blurb: 'A T-shaped aluminum astragal with a silicone seal that overlaps the meeting stile of a pair, closing the seam against smoke, light, and drafts. A lighter option than the steel #43: it covers the gap but is not built to resist prying.',
+        defeats: 'The overlapping profile bridges the seam so a flat tool cannot be slid straight between the leaves to the bar. Pair it with a coordinator so the overlap always seats, and prefer the thru-bolted steel astragal on a pair an outsider can work at.',
         tags: ['Astragal', 'Meeting stile', 'Fire / smoke rated'],
         specs: [['Profile','T-shaped overlapping, surface mounted'],['Width','1-3/8"'],['Height','1/4"'],['Lengths','84", 96", 120"'],['Ratings','UL10C fire, UL1784 smoke']],
         comments: [] },
-      { cat: 'egress', maker: 'Von Duprin / Allegion', name: '98/99 Concealed Vertical Rod',
-        type: 'Concealed vertical rod exit device',
-        image: 'https://www.vonduprin.com/content/dam/von-duprin/product-images/options-&-accessories/VON_99_EO_AX_626_1000x10000_SL.png',
-        datasheet: 'https://us.allegion.com/content/dam/allegion-us-2/web-files/von-duprin-/installation-documents/Von_Duprin_98_9947_Concealed_Vertical_Rod_Exit_Device_Installation_Instructions_107603.pdf',
+      { cat: 'egress', maker: 'Von Duprin / Allegion', name: '9847 / 9947 Concealed Vertical Rod',
+        type: 'Grade 1 concealed vertical rod exit device',
+        image: 'https://www.trudoor.com/cdn/shop/files/9947-us26d_41723611-d07b-4634-9275-eb9ec8e38793.jpg',
+        datasheet: 'https://us.allegion.com/content/dam/allegion-us-2/web-files/von-duprin-/information-documents/Von_Duprin_98_99_Series_Cut_Sheet_113139.pdf',
         productUrl: 'https://www.vonduprin.com/en/products/exit-devices/98-99-series.html',
-        blurb: 'A Grade 1 push-pad exit device that latches at the top and bottom of the leaf through rods concealed inside the door. On a pair it lets each leaf latch to the frame with no mullion and no exposed rod or bottom latch.',
-        defeats: 'With the rods and latches hidden inside the leaf there is no surface hardware at the meeting stile for a tool to lift or push, so even a tool that gets into the gap finds only a flat push pad it cannot easily hook. Pair it with a sealed seam.',
-        tags: ['CVR', 'Push pad', 'No exposed rods'],
-        specs: [['Type','Concealed vertical rod exit device'],['Grade','ANSI/BHMA A156.3 Grade 1'],['Bolts','Deadlocking top & bottom, 5/8" throw'],['Listings','UL panic; fire-rated (9847-F / 9947-F)'],['Doors','Metal (9847/9947), wood (9947WDC)']],
+        blurb: 'Von Duprin’s heavy-duty concealed vertical rod device for single or double metal doors, with the rods and the top and bottom latches housed inside the leaf. On a pair it lets both leaves be active with no surface rods, latches, or strikes exposed at the meeting stile.',
+        defeats: 'With the rods and latch cases hidden inside the door there is no exposed rod or bottom latch at the seam for a hooked tool to lift or lever, so the attack surface shrinks to the seam itself, which the mullion or astragal then closes. Keep both top and bottom latches on an exterior pair.',
+        tags: ['CVR', 'Grade 1', 'No exposed rods'],
+        specs: [['Certification','ANSI/BHMA A156.3 Grade 1; UL panic; -F fire exit (UL 10C)'],['Latch bolts','Deadlocking top and bottom, 5/8" throw'],['Rods','Concealed, 2-piece adjustable; doors to 8’4"'],['Doors','1-3/4" to 2-1/4" metal (9947WDC for wood)'],['Options','SEC security screws, CD cylinder dogging; LBR available but not advised on exterior pairs']],
+        comments: [] },
+      { cat: 'egress', maker: 'Securitech / Assa Abloy', name: 'TRIDENT TEL-300 / TEL-400',
+        type: 'Paddle-operated multi-point exit lock, pair configurations',
+        image: 'https://www.trudoor.com/cdn/shop/files/TEL-300-TEL-400.jpg',
+        datasheet: 'https://www.trudoor.com/cdn/shop/files/Securitech-Trident-Series-Sell-Sheet.pdf',
+        productUrl: 'https://www.securitech.com/en/products/product-details/trident',
+        blurb: 'A multi-point exit lock that replaces the full-width push bar with a short paddle, retracting 1 inch stainless deadbolts from the frame in one motion behind a thru-bolted anti-pry plate. A Double Both Active configuration gives free exit from both leaves of a pair.',
+        defeats: 'There is no crossbar or push pad spanning the leaf for a hook to catch behind, and the leaf is held by frame-engaging deadbolts rather than a latch that a tool can lift. Still pair it with a security astragal, since the paddle sits near the lock stile.',
+        tags: ['Multi-point', 'No crossbar', 'Anti-pry'],
+        specs: [['Bolts','1" projection; 1-1/4" main bolt; 5/8" aux bolts'],['Locking points','4 standard (3 lock side, 1 hinge side)'],['Anti-pry','Stainless plate, thru-bolted at 6 points'],['Pairs','Double One Active or Double Both Active'],['Listings','Fire-rated exit lock (Warnock Hersey per reseller); Miami-Dade approved. Confirm A156.3 grade for your spec']],
+        comments: [] },
+      { cat: 'guard', maker: 'Don-Jo', name: 'ALP-210 Angle Latch Protector',
+        type: '10-gauge angle guard for the latch line of an outswing leaf',
+        image: 'https://www.don-jo.com/wp-content/uploads/alpw.jpg',
+        datasheet: 'https://www.don-jo.com/wp-content/uploads/LatchProtectors.pdf',
+        productUrl: 'https://www.don-jo.com/product/alp-210/',
+        blurb: 'A 1-1/2 by 10 inch angle-type latch protector in 10-gauge steel that mortises into the edge of an outswinging door and wraps the gap at the latch line. Resellers list it for pairs without a center mullion.',
+        defeats: 'The angle plate closes the seam over the latch and bar zone so a tool cannot be inserted at that height. It protects only about ten inches of the seam, and a tool can go in elsewhere and slide to the bar, so treat it as a supplement to a full-height astragal or mullion, not a substitute.',
+        tags: ['Latch guard', '10 ga steel', 'Supplement only'],
+        specs: [['Size','1-1/2" x 10" (ALP-206 is 6")'],['Material','10 ga (.134") steel'],['Mounting','Mortises into door edge; #10 x 1-1/2" screws'],['Finishes','BC, DU, SL, 622'],['Coverage','Latch line only; not full seam height']],
+        comments: [] },
+      { cat: 'standard', maker: 'ANSI / BHMA and UL', name: 'A156.3 Exit Devices and UL 305',
+        type: 'Exit device performance standard and panic listing',
+        image: 'https://buildershardware.com/Portals/0/bhma-100-tall.png',
+        datasheet: '',
+        productUrl: 'https://buildershardware.com/ANSI-BHMA-Standards/Hardware-Highlights/A1563-2025-Exit-Devices',
+        blurb: 'A156.3 sets the performance tests for exit devices and trim, automatic flush bolts, removable mullions, coordinators, and carry-open bars. Grade 1 devices survive 500,000 loaded cycles and the latch must hold a 400 lb load toward egress. BHMA certification also requires UL 305, the panic hardware safety listing.',
+        defeats: 'Not a device, and neither standard tests resistance to a seam tool. They matter here because A156.3 covers removable mullions and coordinators, which is what keeps the mullion and astragal fixes above code-compatible, and UL 305 is why every fix must still open with one push.',
+        tags: ['Standard', 'A156.3', 'UL 305'],
+        specs: [['Scope','Exit devices, flush bolts, removable mullions, coordinators, carry bars'],['Grade 1 cycles','500,000 loaded cycles'],['Grade 1 security','Latch holds 400 lb toward egress'],['UL 305','Single motion, no special knowledge, 15 lbf max to release'],['Fire pairs','Fire exit hardware listed to UL 305 and UL 10C']],
         comments: [] }
     ];
     CPSC.initProducts({ gridId: 'prod-grid', products: PRODUCTS });
