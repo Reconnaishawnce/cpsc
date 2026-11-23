@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPSC-004: Proximity Badge Cloning | CPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">CPSC</span>
+      <span class="logo-word">Common Physical Security Controls</span>
+    </a>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+      <a href="about.html#contribute" class="btn-cta">Contribute</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+
+    <section class="vuln-hero">
+      <div class="breadcrumb">
+        <a href="index.html">CPSC Library</a>
+        <span>/</span>
+        <span>CPSC-004</span>
+      </div>
+      <div class="vuln-meta-row">
+        <span class="card-number">CPSC-004</span>
+        <span class="severity-badge sev-critical">Critical</span>
+        <span class="cat-badge cat-tech">Hardware upgrade</span>
+        <span class="cat-badge cat-policy">Operational</span>
+      </div>
+      <h1>Proximity badge cloning</h1>
+      <p class="lead">
+        The badge on most corporate lanyards is a 125 kHz proximity card that broadcasts a fixed,
+        unencrypted number to any reader that asks. A cheap handheld reader, a Flipper Zero, or a
+        long-range antenna hidden in a bag reads that number from a pocket in an elevator, and a
+        blank card programmed with it opens the same doors as the original. The access system logs
+        a normal entry under a real employee's name.
+      </p>
+    </section>
+
+    <div class="fast-facts">
+      <div class="fact"><div class="fact-label">Attack tool</div><div class="fact-value">Handheld cloner / Flipper / Proxmark (~$30–300)</div></div>
+      <div class="fact"><div class="fact-label">Time to execute</div><div class="fact-value">Seconds to read, minutes to clone</div></div>
+      <div class="fact"><div class="fact-label">Skill required</div><div class="fact-value">Low</div></div>
+      <div class="fact"><div class="fact-label">Detection risk</div><div class="fact-value">Very low (clone reads as the real badge)</div></div>
+      <div class="fact"><div class="fact-label">Alert generated</div><div class="fact-value">None</div></div>
+    </div>
+
+    <div class="explainer">
+      <div class="explainer-prose">
+        <h2>How the weakness works</h2>
+        <p>
+          A <strong>125 kHz proximity card</strong> (HID Prox, EM4100, AWID, Indala) is a radio tag
+          with no secret in it. Energize it and it repeats the same facility code and card number,
+          in the clear, to whoever is listening. The reader does not authenticate the card and the
+          card cannot authenticate the reader, so <strong>anything that can hear the number can
+          replay it</strong>. Consumer tools do exactly that in one step: read, then write to a blank.
+        </p>
+        <p>
+          The read does not need a tap. The legitimate reader works at a few inches, but a
+          <strong>long-range harvesting reader</strong> built from an off-the-shelf antenna reads a
+          badge from a foot or more away, through a bag, in an elevator or a coffee line. Nothing
+          on the badge or the holder shows it happened.
+        </p>
+        <p>
+          Moving to 13.56 MHz is not automatically the fix. <strong>MIFARE Classic</strong> and
+          <strong>legacy iCLASS</strong> credentials are also clonable because their encryption was
+          broken and their keys leaked years ago. And whatever the card, a reader that sends the
+          number to the panel over <strong>unencrypted Wiegand</strong> wiring can be tapped with a
+          small implant behind the reader that records and replays credentials. The cloned badge
+          and the sniffed number both produce a clean, legitimate-looking log entry.
+        </p>
+        <div class="attack-steps">
+          <div class="attack-step"><span class="step-num">01</span><span class="step-text">Attacker identifies the credential type from the reader or a glimpse of the card: 125 kHz prox, MIFARE Classic, or legacy iCLASS are all targets.</span></div>
+          <div class="attack-step"><span class="step-num">02</span><span class="step-text">The badge number is <strong>harvested</strong> at close range with a handheld reader, or from a foot away with a concealed long-range antenna, in a lobby, elevator, or line.</span></div>
+          <div class="attack-step"><span class="step-num">03</span><span class="step-text">The number is <strong>written to a blank card</strong> or emulated by the tool. On broken 13.56 MHz formats the keys are recovered first; on Wiegand the number can be captured at the wire instead.</span></div>
+          <div class="attack-step"><span class="step-num">04</span><span class="step-text">The clone is presented. <strong>Access granted, logged as the employee</strong>. Nothing distinguishes it from the real badge, so the exposure lasts until the credential technology changes.</span></div>
+        </div>
+        <div class="warning-box">
+          <strong>Field note:</strong> If your readers still accept 125 kHz prox, assume every badge
+          in the building has been, or can be, copied. The fix is not a stricter policy about
+          lanyards. It is a credential and reader that authenticate each other, an encrypted wire to
+          the panel, and the legacy formats turned off at the reader.
+        </div>
+      </div>
+
+      <div class="attack-visual">
+        <div class="av-header">
+          <span class="av-title">How it happens</span>
+          <span class="av-state-label" id="state-label" style="background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)">Normal badge</span>
+        </div>
+        <div class="av-stage">
+          <svg id="diagram" viewBox="0 0 360 280" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid4" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d6dde7" stroke-width="0.5"/>
+              </pattern>
+              <marker id="arrow-amber4" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#c9821c"/>
+              </marker>
+            </defs>
+            <rect width="360" height="280" fill="url(#grid4)"/>
+
+            <!-- Wall + reader -->
+            <rect x="292" y="20" width="14" height="240" fill="#e3e9f1" stroke="#d6dde7" stroke-width="1"/>
+            <text x="322" y="140" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle" transform="rotate(90 322 140)">SECURED DOOR</text>
+            <rect id="reader" x="262" y="110" width="30" height="50" rx="4" fill="#dbe3ee" stroke="#9aa6b8" stroke-width="1.5"/>
+            <circle id="reader-led" cx="277" cy="120" r="3" fill="#9aa6b8"/>
+            <text x="277" y="172" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#7a869b" text-anchor="middle">reader</text>
+            <!-- Wiegand wire to panel -->
+            <path d="M 292 135 L 300 135" stroke="#9aa6b8" stroke-width="1"/>
+
+            <!-- Employee with badge -->
+            <g id="employee">
+              <circle cx="200" cy="112" r="10" fill="none" stroke="#586780" stroke-width="1.5"/>
+              <line x1="200" y1="122" x2="200" y2="162" stroke="#586780" stroke-width="1.5"/>
+              <line x1="200" y1="134" x2="222" y2="128" stroke="#586780" stroke-width="1.5"/>
+              <rect id="badge" x="220" y="120" width="18" height="12" rx="2" fill="#fff" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="200" y="182" font-family="IBM Plex Mono, monospace" font-size="7" fill="#586780" text-anchor="middle">employee</text>
+            </g>
+            <!-- Badge number label -->
+            <g id="num-group">
+              <rect x="150" y="56" width="128" height="22" rx="3" fill="rgba(13,148,136,0.08)" stroke="rgba(13,148,136,0.4)" stroke-width="1"/>
+              <text x="214" y="71" font-family="IBM Plex Mono, monospace" font-size="8" fill="#0d9488" text-anchor="middle">FC 112 · card 48213 (in the clear)</text>
+            </g>
+
+            <!-- Attacker with bag antenna (state 1+) -->
+            <g id="attacker-group" opacity="0">
+              <circle cx="96" cy="112" r="10" fill="none" stroke="#586780" stroke-width="1.5"/>
+              <line x1="96" y1="122" x2="96" y2="162" stroke="#586780" stroke-width="1.5"/>
+              <rect x="72" y="138" width="22" height="26" rx="3" fill="#e3e9f1" stroke="#c9821c" stroke-width="1.5"/>
+              <text x="83" y="155" font-family="IBM Plex Mono, monospace" font-size="6" fill="#c9821c" text-anchor="middle">bag</text>
+              <!-- RF arcs toward badge -->
+              <path d="M 104 140 Q 150 118 196 130" fill="none" stroke="#c9821c" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <text x="96" y="182" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c" text-anchor="middle">long-range read</text>
+              <text x="146" y="104" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#c9821c" text-anchor="middle">about 1 to 3 ft</text>
+            </g>
+
+            <!-- Clone presented (state 2) -->
+            <g id="clone-group" opacity="0">
+              <rect id="clone-card" x="236" y="128" width="18" height="12" rx="2" fill="#fff" stroke="#cf3f31" stroke-width="1.5"/>
+              <line x1="254" y1="134" x2="262" y2="134" stroke="#cf3f31" stroke-width="1.5" marker-end="url(#arrow-amber4)"/>
+            </g>
+            <g id="success-group" opacity="0">
+              <rect x="100" y="200" width="196" height="40" rx="4" fill="rgba(220,50,47,0.15)" stroke="rgba(220,50,47,0.4)" stroke-width="1"/>
+              <text x="198" y="217" font-family="IBM Plex Mono, monospace" font-size="9" fill="#cf3f31" text-anchor="middle" font-weight="500">ACCESS GRANTED · LOGGED AS EMPLOYEE</text>
+              <text x="198" y="231" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#cf3f31" text-anchor="middle" opacity="0.8">clone carries the same number · no alarm</text>
+            </g>
+          </svg>
+        </div>
+        <div class="av-caption" id="av-caption">An employee's 125 kHz badge. It carries a fixed facility code and card number, sent in the clear to any reader that energizes it, with no authentication in either direction.</div>
+        <div class="av-controls">
+          <button class="av-btn" id="btn-prev" disabled onclick="changeState(-1)">← Prev</button>
+          <div class="av-dots">
+            <button class="av-dot active" onclick="goState(0)"></button>
+            <button class="av-dot" onclick="goState(1)"></button>
+            <button class="av-dot" onclick="goState(2)"></button>
+          </div>
+          <button class="av-btn" id="btn-next" onclick="changeState(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top: 52px;">
+
+    <div class="section-header">
+      <div class="section-label">Mitigation framework</div>
+      <div class="section-title">How to defend against this</div>
+      <p class="section-desc">Four layers, strongest first. A credential that authenticates the reader cannot be copied by listening, an encrypted wire cannot be tapped, a second factor makes a copied card useless on the doors that matter, and the legacy formats have to actually be switched off.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Category:</span>
+      <button class="filter-btn active" data-mit-filter="all">All</button>
+      <button class="filter-btn" data-mit-filter="tech">Hardware</button>
+      <button class="filter-btn" data-mit-filter="policy">Operational</button>
+      <button class="filter-btn" data-mit-filter="detect">Detection</button>
+    </div>
+
+    <div class="card-grid" id="mit-grid">
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Move to a credential that cannot be copied by listening</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">The durable fix is a 13.56 MHz credential with mutual authentication and encrypted data, so reading the card gives an attacker nothing to replay.</p>
+        <div class="mit-points">
+          <div class="mit-point">Migrate to a secure high-frequency platform such as HID Seos or MIFARE DESFire EV3, where the reader and card prove themselves to each other with session keys before any data moves.</div>
+          <div class="mit-point">Do not stop at the frequency. MIFARE Classic and legacy iCLASS are 13.56 MHz and still clonable; specify the current generation with diversified keys and your own keyset.</div>
+          <div class="mit-point">Issue mobile credentials where it fits. A device-bound credential in a phone wallet cannot be copied with a card cloner and can be revoked instantly.</div>
+          <div class="mit-point">Plan the migration as a program: multi-technology readers first, re-badge in waves, then turn the old format off.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Encrypt the wire to the panel</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">A secure card over an unencrypted Wiegand line is only half a fix. The number can still be captured and replayed behind the reader.</p>
+        <div class="mit-points">
+          <div class="mit-point">Run readers to the controller over OSDP with Secure Channel enabled, so the reader-to-panel link is authenticated and encrypted and a tap on the wire sees only ciphertext.</div>
+          <div class="mit-point">Confirm Secure Channel is actually on, not just supported. Many installs leave OSDP in the clear or stay on Wiegand because the panel firmware was never updated.</div>
+          <div class="mit-point">Enable reader tamper and supervision so a reader pulled off the wall to fit an implant raises an alarm.</div>
+          <div class="mit-point">When replacing panels, specify boards that support OSDP v2.2 Secure Channel on every reader port.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Add a second factor on the doors that matter</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">Where a cloned card would be most damaging, make the card alone insufficient.</p>
+        <div class="mit-points">
+          <div class="mit-point">Require card plus PIN at server rooms, records, cash, and executive areas, so a harvested or copied credential does not open them on its own.</div>
+          <div class="mit-point">Use card plus biometric where throughput allows, and keep the biometric template on the card or in the reader rather than in a central store you now have to protect.</div>
+          <div class="mit-point">Apply the second factor by schedule as well: after hours, when a copied badge is most likely to be used, is when a PIN costs the least and protects the most.</div>
+          <div class="mit-point">Keep a tailgating control at the same doors, since a second factor at the reader is undone by a held door (see CPSC-011).</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="policy">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Turn the legacy formats off and watch for clones</div>
+          <span class="cat-badge cat-policy">Operational</span>
+        </div>
+        <p class="mit-card-desc">A new credential changes nothing if the reader still accepts the old one. Finish the migration and make a duplicate visible.</p>
+        <div class="mit-points">
+          <div class="mit-point">Once the re-badge is complete, disable 125 kHz and other legacy formats at every reader, so a cloned prox card is simply ignored.</div>
+          <div class="mit-point">Alarm on impossible travel and duplicate use: the same credential at two readers too close in time, or at a door while the holder is badged elsewhere, is a clone in use.</div>
+          <div class="mit-point">Brief staff to keep badges in a shielded holder in public and to report lost cards the same day, and revoke immediately rather than at the next audit.</div>
+          <div class="mit-point">Include the reader population in the door audit: note the credential technology at each reader and track the legacy count to zero.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider" style="margin-top: 44px;">
+
+    <div class="section-header">
+      <div class="section-label">Vetted hardware &amp; standards</div>
+      <div class="section-title">Reference Technology</div>
+      <p class="section-desc">Real, current hardware and standards that close this attack, strongest first. Open any card for the data sheet, a link to the manufacturer, and field notes from people who have deployed it. Add your own.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Type:</span>
+      <button class="filter-btn active" data-prod-filter="all">All</button>
+      <button class="filter-btn" data-prod-filter="reader">Readers</button>
+      <button class="filter-btn" data-prod-filter="credential">Credentials</button>
+      <button class="filter-btn" data-prod-filter="controller">Controllers</button>
+      <button class="filter-btn" data-prod-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-prod-filter="mfa">Multi-factor</button>
+      <button class="filter-btn" data-prod-filter="standard">Standards</button>
+    </div>
+
+    <div class="card-grid" id="prod-grid" style="padding-bottom: 80px;">
+      </div>
+
+  </main>
+
+  <section class="page-wrap related" aria-label="Related controls">
+    <div class="related-head">Related controls</div>
+    <div class="related-grid">
+      <a class="rel-card" href="turnstiles.html"><span class="rel-num">CPSC-011</span><span class="rel-title">Turnstile and mantrap bypass</span><span class="rel-desc">Lanes jumped, ducked, or tailgated on one badge.</span></a>
+      <a class="rel-card" href="key-control.html"><span class="rel-num">CPSC-010</span><span class="rel-title">Key control failures</span><span class="rel-desc">Copied keys, decoded photos, and master-key sprawl.</span></a>
+      <a class="rel-card" href="maglock-bypass.html"><span class="rel-num">CPSC-008</span><span class="rel-title">Maglock force bypass</span><span class="rel-desc">An underspecified or loose maglock is pulled or levered open.</span></a>
+    </div>
+  </section>
+
+  <footer class="page-wrap">
+    <div class="site-footer">
+      <span class="footer-brand">Common Physical Security Controls</span>
+      <span>CPSC-004 · Proximity badge cloning</span>
+      <a href="https://pinerisk.com" class="footer-link">pinerisk.com →</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const states = [
+      {
+        label: 'Normal badge', labelStyle: 'background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)',
+        caption: 'An employee’s 125 kHz badge. It carries a fixed facility code and card number, sent in the clear to any reader that energizes it, with no authentication in either direction.',
+        setup(svg) {
+          svg.getElementById('attacker-group').style.opacity = '0';
+          svg.getElementById('clone-group').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('employee').style.opacity = '1';
+          svg.getElementById('reader-led').setAttribute('fill','#9aa6b8');
+        }
+      },
+      {
+        label: 'Number harvested', labelStyle: 'background:var(--high-bg);color:var(--high-text);border:1px solid var(--high-border)',
+        caption: 'In the elevator, a long-range antenna in a bag energizes the badge from a foot or more away and records the number. The employee feels nothing and the badge shows nothing.',
+        setup(svg) {
+          svg.getElementById('attacker-group').style.opacity = '1';
+          svg.getElementById('clone-group').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('employee').style.opacity = '1';
+          svg.getElementById('reader-led').setAttribute('fill','#9aa6b8');
+        }
+      },
+      {
+        label: 'Clone presented', labelStyle: 'background:var(--critical-bg);color:var(--critical-text);border:1px solid var(--critical-border)',
+        caption: 'The number is written to a blank card and presented later. The reader cannot tell it from the original, the door opens, and the log shows a normal entry under the employee’s name.',
+        setup(svg) {
+          svg.getElementById('attacker-group').style.opacity = '0.35';
+          svg.getElementById('employee').style.opacity = '0.3';
+          svg.getElementById('clone-group').style.opacity = '1';
+          svg.getElementById('success-group').style.opacity = '1';
+          svg.getElementById('reader-led').setAttribute('fill','#cf3f31');
+        }
+      }
+    ];
+
+    let currentState = 0;
+    const svg = document.getElementById('diagram');
+    function renderState(i) {
+      states[i].setup(svg);
+      document.getElementById('av-caption').textContent = states[i].caption;
+      document.getElementById('state-label').textContent = states[i].label;
+      document.getElementById('state-label').style.cssText = states[i].labelStyle;
+      document.getElementById('btn-prev').disabled = i === 0;
+      document.getElementById('btn-next').disabled = i === states.length - 1;
+      document.querySelectorAll('.av-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    function changeState(dir) { currentState = Math.max(0, Math.min(states.length - 1, currentState + dir)); renderState(currentState); }
+    function goState(i) { currentState = i; renderState(i); }
+
+    document.querySelectorAll('[data-mit-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mit-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.mitFilter;
+        document.querySelectorAll('#mit-grid .mit-card').forEach(c => { c.style.display = f === 'all' || c.dataset.mitCat === f ? '' : 'none'; });
+      });
+    });
+
+    // ---- Reference technology ----
+    const PRODUCTS = [
+    ];
+    CPSC.initProducts({ gridId: 'prod-grid', products: PRODUCTS });
+  </script>
+
+</body>
+</html>
