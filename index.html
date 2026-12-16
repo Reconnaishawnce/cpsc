@@ -262,7 +262,7 @@
     <!-- Stats -->
     <div class="stats-bar">
       <div class="stat">
-        <div class="stat-value">9</div>
+        <div class="stat-value">10</div>
         <div class="stat-label">Controls documented</div>
       </div>
       <div class="stat">
@@ -629,6 +629,29 @@
             <span class="card-meta">Access control</span>
           </div>
         </div>
+
+        <!-- CPSC-014 -->
+        <a href="magnetic-contacts.html" class="vuln-card" data-cats="sensor access-control">
+          <div class="card-top">
+            <span class="card-number">CPSC-014</span>
+            <span class="severity-badge sev-high">High</span>
+          </div>
+          <div class="card-title">Magnetic door contact defeat</div>
+          <div class="card-vector-tag">Alarm sensor masking</div>
+          <p class="card-desc">
+            A strong magnet held against the frame keeps a reed-switch door contact closed while the
+            door opens, so the intrusion zone and the door-forced alarm both report a door that never moved.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Door contact</span>
+            <span class="tag">Reed switch</span>
+            <span class="tag">UL 634 Level 2</span>
+          </div>
+          <div class="card-footer">
+            <span class="card-cta">View the fix <span class="arw">→</span></span>
+            <span class="card-meta">Sensors · Intrusion detection</span>
+          </div>
+        </a>
 
       </div><!-- /card-grid -->
     </div>

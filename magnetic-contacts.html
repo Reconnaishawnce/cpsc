@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPSC-014: Magnetic Door Contact Defeat | CPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">
+      <span class="logo-mark">CPSC</span>
+      <span class="logo-word">Common Physical Security Controls</span>
+    </a>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+      <a href="about.html#contribute" class="btn-cta">Contribute</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+
+    <section class="vuln-hero">
+      <div class="breadcrumb">
+        <a href="index.html">CPSC Library</a>
+        <span>/</span>
+        <span>CPSC-014</span>
+      </div>
+      <div class="vuln-meta-row">
+        <span class="card-number">CPSC-014</span>
+        <span class="severity-badge sev-high">High</span>
+        <span class="cat-badge cat-tech">Sensor technology</span>
+        <span class="cat-badge cat-detect">Detection</span>
+      </div>
+      <h1>Magnetic door contact defeat</h1>
+      <p class="lead">
+        Most door alarms rest on one small part: a reed switch in the frame, held closed by a magnet
+        in the door. Open the door, the magnet moves away, the switch opens, and the panel alarms.
+        Hold a stronger magnet against the outside of the frame, or slip one into the gap, and the
+        switch stays closed while the door swings. The intrusion panel and the access system both
+        report a door that never opened.
+      </p>
+    </section>
+
+    <div class="fast-facts">
+      <div class="fact"><div class="fact-label">Attack tool</div><div class="fact-value">Strong neodymium magnet (~$5–30)</div></div>
+      <div class="fact"><div class="fact-label">Time to execute</div><div class="fact-value">Seconds</div></div>
+      <div class="fact"><div class="fact-label">Skill required</div><div class="fact-value">Low</div></div>
+      <div class="fact"><div class="fact-label">Detection risk</div><div class="fact-value">Very low</div></div>
+      <div class="fact"><div class="fact-label">Alert generated</div><div class="fact-value">None: the door reads closed</div></div>
+    </div>
+
+    <div class="explainer">
+      <div class="explainer-prose">
+        <h2>How the weakness works</h2>
+        <p>
+          A standard <strong>magnetic door contact</strong> is two parts: a reed switch, two thin
+          metal blades sealed in glass, mounted in or on the frame, and a magnet mounted in or on the
+          door. While the door is shut, the magnet pulls the blades together and the circuit reads
+          closed. When the door opens and the magnet moves away, the blades spring apart and the
+          panel sees an open door.
+        </p>
+        <p>
+          The switch has no idea <strong>which</strong> magnet is holding it. Any field strong enough
+          in the right place does the same job, so a powerful magnet placed on the outside face of the
+          frame near the switch, or slid into the gap at the hinge or latch edge, keeps the blades
+          together after the door's own magnet has moved away. Texas Instruments reproduced this on a
+          bench, holding reed contacts closed with a magnet from outside an entry door and a sliding
+          glass door. Rare-earth magnets cost a few dollars, and a switchable magnetic welding square
+          (a MagSquare, for example) clicks on against a steel frame with up to 1,000 lb of holding force.
+        </p>
+        <p>
+          On its own the magnet opens nothing. Its job is to <strong>hide the opening</strong>. It is
+          paired with another bypass, a shim, an under-door tool, a forced maglock, or an exit door
+          an insider props, so the door can be opened after hours without the intrusion zone or the
+          door-forced alarm ever tripping. Where the wiring is reachable and unsupervised, simply
+          jumpering the two contact wires achieves the same result.
+        </p>
+        <div class="attack-steps">
+          <div class="attack-step"><span class="step-num">01</span><span class="step-text">Attacker locates the contact: a surface switch on the frame, or the telltale position of a recessed one at the top of the latch-side jamb.</span></div>
+          <div class="attack-step"><span class="step-num">02</span><span class="step-text">A <strong>strong magnet is placed against the frame</strong> outside, over the switch position, or slipped into the door gap beside it.</span></div>
+          <div class="attack-step"><span class="step-num">03</span><span class="step-text">The door is opened by another means. The door magnet moves away, but <strong>the reed stays closed</strong>, held by the attacker's magnet.</span></div>
+          <div class="attack-step"><span class="step-num">04</span><span class="step-text">The panel reports the door closed. <strong>No intrusion alarm, no door-forced event</strong>, and nothing in the log shows the door ever moved.</span></div>
+        </div>
+        <div class="warning-box">
+          <strong>Field note:</strong> Take a strong test magnet to your own perimeter doors during
+          the next audit, hold it outside over the contact, and open the door with the system armed.
+          If the zone does not alarm, the contact is decorative against anyone who has thought about it.
+        </div>
+      </div>
+
+      <div class="attack-visual">
+        <div class="av-header">
+          <span class="av-title">How it happens</span>
+          <span class="av-state-label" id="state-label" style="background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)">Door closed</span>
+        </div>
+        <div class="av-stage">
+          <svg id="diagram" viewBox="0 0 360 280" class="diagram-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid14" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d6dde7" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="360" height="280" fill="url(#grid14)"/>
+            <text x="180" y="18" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">TOP VIEW OF THE LATCH-SIDE JAMB</text>
+
+            <!-- outside / inside labels -->
+            <text x="180" y="40" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">OUTSIDE</text>
+            <text x="180" y="270" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">SECURED SIDE</text>
+
+            <!-- Frame / jamb (right) -->
+            <rect x="230" y="60" width="44" height="170" rx="2" fill="#e3e9f1" stroke="#9aa6b8" stroke-width="1.5"/>
+            <text x="252" y="244" font-family="IBM Plex Mono, monospace" font-size="7" fill="#7a869b" text-anchor="middle">frame</text>
+
+            <!-- Reed switch in frame -->
+            <rect x="236" y="138" width="32" height="16" rx="3" fill="#dbe3ee" stroke="#9aa6b8" stroke-width="1.2"/>
+            <line id="reed-a" x1="242" y1="146" x2="252" y2="146" stroke="#586780" stroke-width="2"/>
+            <line id="reed-b" x1="252" y1="146" x2="262" y2="146" stroke="#586780" stroke-width="2"/>
+            <circle id="zone-led" cx="252" cy="130" r="3.5" fill="#0d9488"/>
+            <text x="290" y="149" font-family="IBM Plex Mono, monospace" font-size="7" fill="#7a869b">reed</text>
+
+            <circle cx="60" cy="146" r="3" fill="#9aa6b8"/><text x="38" y="149" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#7a869b" text-anchor="middle">hinge</text>
+            <!-- Door (left), swings on hinge at x=60 -->
+            <g id="door-group">
+              <rect x="60" y="120" width="168" height="52" rx="2" fill="#eef2f7" stroke="#9aa6b8" stroke-width="1.5"/>
+              <text x="130" y="150" font-family="IBM Plex Mono, monospace" font-size="8" fill="#7a869b" text-anchor="middle">DOOR</text>
+              <!-- door magnet -->
+              <rect id="door-magnet" x="210" y="138" width="16" height="16" rx="2" fill="#c4ccd8" stroke="#2f74c0" stroke-width="1.5"/>
+              <text x="218" y="166" font-family="IBM Plex Mono, monospace" font-size="6" fill="#2f74c0" text-anchor="middle">magnet</text>
+            </g>
+
+            <!-- Attacker magnet (outside face of frame) -->
+            <g id="attack-magnet" opacity="0">
+              <rect x="238" y="64" width="28" height="22" rx="2" fill="rgba(234,148,45,0.2)" stroke="#c9821c" stroke-width="1.8"/>
+              <text x="252" y="79" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c" text-anchor="middle" font-weight="600">N</text>
+              <!-- field lines toward reed -->
+              <path d="M 244 86 Q 236 112 244 138" fill="none" stroke="#c9821c" stroke-width="1" stroke-dasharray="3 2"/>
+              <path d="M 260 86 Q 268 112 260 138" fill="none" stroke="#c9821c" stroke-width="1" stroke-dasharray="3 2"/>
+              <text x="296" y="78" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c">rare-earth</text>
+              <text x="296" y="88" font-family="IBM Plex Mono, monospace" font-size="7" fill="#c9821c">magnet</text>
+            </g>
+
+            <!-- Result overlay -->
+            <g id="success-group" opacity="0">
+              <rect x="24" y="50" width="176" height="36" rx="4" fill="rgba(220,50,47,0.15)" stroke="rgba(220,50,47,0.4)" stroke-width="1"/>
+              <text x="112" y="65" font-family="IBM Plex Mono, monospace" font-size="9" fill="#cf3f31" text-anchor="middle" font-weight="500">PANEL: DOOR CLOSED</text>
+              <text x="112" y="77" font-family="IBM Plex Mono, monospace" font-size="6.5" fill="#cf3f31" text-anchor="middle" opacity="0.8">door is open · no alarm · no event</text>
+            </g>
+          </svg>
+        </div>
+        <div class="av-caption" id="av-caption">The door is shut. The magnet in the door holds the reed switch in the frame closed, and the alarm panel sees the zone as secure.</div>
+        <div class="av-controls">
+          <button class="av-btn" id="btn-prev" disabled onclick="changeState(-1)">← Prev</button>
+          <div class="av-dots">
+            <button class="av-dot active" onclick="goState(0)"></button>
+            <button class="av-dot" onclick="goState(1)"></button>
+            <button class="av-dot" onclick="goState(2)"></button>
+          </div>
+          <button class="av-btn" id="btn-next" onclick="changeState(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top: 52px;">
+
+    <div class="section-header">
+      <div class="section-label">Mitigation framework</div>
+      <div class="section-title">How to defend against this</div>
+      <p class="section-desc" id="mit-desc">Five layers, strongest first. A UL 634 Level 2 high-security switch alarms on a foreign magnet instead of obeying it, hidden secure-side mounting makes the switch hard to find and reach, supervised wiring stops the jumper, a second independent sensor catches what the contact misses, and a magnet test proves each door actually alarms. No listing makes a contact unbeatable, so layer it.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Category:</span>
+      <button class="filter-btn active" data-mit-filter="all">All</button>
+      <button class="filter-btn" data-mit-filter="tech">Hardware</button>
+      <button class="filter-btn" data-mit-filter="phys">Physical</button>
+      <button class="filter-btn" data-mit-filter="detect">Detection</button>
+      <button class="filter-btn" data-mit-filter="policy">Operational</button>
+    </div>
+
+    <div class="card-grid" id="mit-grid">
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Install a UL 634 Level 2 high-security switch</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">The durable fix is a contact built to notice a foreign magnet. A balanced or field-sensing switch treats an added field as an alarm, not as a closed door.</p>
+        <div class="mit-points">
+          <div class="mit-point">Specify a high-security switch listed to UL 634 Level 2 on perimeter and high-value doors. Level 2 adds foreign-magnetic-field alarm and compromise tests, cover and removal tamper, and extended endurance on top of Level 1.</div>
+          <div class="mit-point">A balanced magnetic switch holds its reeds against bias magnets, so the door magnet moving away or an extra magnet arriving both unbalance it into alarm. Field-sensing contacts go further and learn the closed-door field in three axes, alarming when its direction shifts.</div>
+          <div class="mit-point">Install to the gap marked on the unit. High-security switches use tight gaps, often an eighth to a quarter inch, and a sloppy install or a sagging door erodes the margin the listing assumed.</div>
+          <div class="mit-point">Treat the listing as a floor, not a guarantee. Researchers have beaten balanced switches with magnet arrays shaped to mimic the actuator, which is why the SCIF standard pairs these switches with a motion sensor.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="phys">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Hide the switch on the secure side</div>
+          <span class="cat-badge cat-phys">Physical</span>
+        </div>
+        <p class="mit-card-desc">An attacker has to know where the switch is to aim a magnet at it. Make it hard to find, hard to reach, and loud if anyone tries to remove it.</p>
+        <div class="mit-points">
+          <div class="mit-point">Use recessed contacts mounted inside the secure side of the frame rather than surface contacts that announce their position from across the room.</div>
+          <div class="mit-point">Vary the position: not always the top corner of the latch-side jamb, where every attacker looks first.</div>
+          <div class="mit-point">Choose switches with cover, pry, and removal tamper, and route the wiring in conduit or inside the frame so nothing is exposed on the attack side.</div>
+          <div class="mit-point">On steel doors and frames, use contacts compensated for steel. A switch rated only for wood may have far less margin once mounted in metal.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="tech">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Supervise the wire</div>
+          <span class="cat-badge cat-tech">Hardware</span>
+        </div>
+        <p class="mit-card-desc">A perfect switch is undone by a jumper across its two wires. The circuit has to report a short, a cut, or a substitution, not just an open.</p>
+        <div class="mit-points">
+          <div class="mit-point">Terminate every contact with an end-of-line resistor at the sensor, or in a tamper-alarmed junction box when the switch cannot hold one, so a short or cut reads as trouble or alarm.</div>
+          <div class="mit-point">Federal guidance (UFGS 28 10 05) calls for line supervision that alarms on opening, closing, shorting, or grounding within one second.</div>
+          <div class="mit-point">For high-security zones, move past a single resistor value. Simple end-of-line schemes can be measured and copied, so use dual end-of-line, AC, or encrypted line supervision.</div>
+          <div class="mit-point">Program the panel to treat trouble conditions on perimeter doors as alarms after hours, not as a maintenance ticket for the morning.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="detect">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Never trust the contact alone</div>
+          <span class="cat-badge cat-detect">Detection</span>
+        </div>
+        <p class="mit-card-desc">Door-forced and door-held alarms depend entirely on the contact. If the contact is fooled, both go silent. Add a sensor that does not share its weakness.</p>
+        <div class="mit-points">
+          <div class="mit-point">Pair the door contact with an interior motion detector covering the approach, the layering the SCIF technical specification requires on every perimeter door.</div>
+          <div class="mit-point">Monitor the lock itself where you can: latch-bolt or request-to-exit status from the exit device tells you the door was worked even when the frame contact says closed.</div>
+          <div class="mit-point">Record video continuously or on analytics. Cameras that only record when the contact trips will record nothing at all during a magnet bypass.</div>
+          <div class="mit-point">Consider contacts with a built-in accelerometer or tilt sensor, which register the door physically moving even if the magnetic channel is masked.</div>
+        </div>
+      </div>
+
+      <div class="mit-card" data-mit-cat="policy">
+        <div class="mit-card-header">
+          <div class="mit-card-title">Test every contact with a magnet</div>
+          <span class="cat-badge cat-policy">Operational</span>
+        </div>
+        <p class="mit-card-desc">The only way to know a contact resists a magnet is to try one. Make it part of the routine door audit.</p>
+        <div class="mit-points">
+          <div class="mit-point">With the system armed, hold a strong test magnet outside over the contact position and open the door. A perimeter door that does not alarm goes on the fix list.</div>
+          <div class="mit-point">Jumper-test the circuit on a sample of doors to confirm supervision reports the short instead of reading secure.</div>
+          <div class="mit-point">Check the installed gap against the unit's marked limit and confirm the tamper switches report, after every door, frame, or hinge adjustment.</div>
+          <div class="mit-point">Log the results by door in the <a href="door-audits.html">door audit</a>, so the count of magnet-defeatable perimeter contacts trends toward zero.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top: 44px;">
+
+    <div class="section-header">
+      <div class="section-label">Vetted hardware &amp; standards</div>
+      <div class="section-title">Reference Technology</div>
+      <p class="section-desc">Real, current hardware and standards that close this attack, strongest first. Open any card for the data sheet, a link to the manufacturer, and field notes from people who have deployed it. Add your own.</p>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Type:</span>
+      <button class="filter-btn active" data-prod-filter="all">All</button>
+      <button class="filter-btn" data-prod-filter="bms">Balanced switches</button>
+      <button class="filter-btn" data-prod-filter="sphere">Sphere switches</button>
+      <button class="filter-btn" data-prod-filter="smart">Field-sensing</button>
+      <button class="filter-btn" data-prod-filter="recessed">Recessed</button>
+      <button class="filter-btn" data-prod-filter="standard">Standards</button>
+    </div>
+
+    <div class="card-grid" id="prod-grid" style="padding-bottom: 80px;">
+      </div>
+
+  </main>
+
+  <section class="page-wrap related" aria-label="Related controls">
+    <div class="related-head">Related controls</div>
+    <div class="related-grid">
+      <a class="rel-card" href="maglock-bypass.html"><span class="rel-num">CPSC-008</span><span class="rel-title">Maglock force bypass</span><span class="rel-desc">An underspecified or loose maglock is pulled or levered open.</span></a>
+      <a class="rel-card" href="under-door.html"><span class="rel-num">CPSC-002</span><span class="rel-title">Under-door lever manipulation</span><span class="rel-desc">A tool through the door gap hooks the interior lever.</span></a>
+      <a class="rel-card" href="door-audits.html"><span class="rel-num">Guide</span><span class="rel-title">How to run a door audit</span><span class="rel-desc">Which doors, who walks them, and the checklist.</span></a>
+    </div>
+  </section>
+
+  <footer class="page-wrap">
+    <div class="site-footer">
+      <span class="footer-brand">Common Physical Security Controls</span>
+      <span>CPSC-014 · Magnetic door contact defeat</span>
+      <a href="https://pinerisk.com" class="footer-link">pinerisk.com →</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const states = [
+      {
+        label: 'Door closed', labelStyle: 'background:var(--medium-bg);color:var(--medium-text);border:1px solid var(--medium-border)',
+        caption: 'The door is shut. The magnet in the door holds the reed switch in the frame closed, and the alarm panel sees the zone as secure.',
+        setup(svg) {
+          svg.getElementById('attack-magnet').style.opacity = '0';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('door-group').setAttribute('transform','translate(0,0)');
+          svg.getElementById('zone-led').setAttribute('fill','#0d9488');
+        }
+      },
+      {
+        label: 'Magnet placed', labelStyle: 'background:var(--high-bg);color:var(--high-text);border:1px solid var(--high-border)',
+        caption: 'From outside, a strong rare-earth magnet is held against the frame over the switch position. Its field reaches through the frame and holds the reed blades together on its own.',
+        setup(svg) {
+          svg.getElementById('attack-magnet').style.opacity = '1';
+          svg.getElementById('success-group').style.opacity = '0';
+          svg.getElementById('door-group').setAttribute('transform','translate(0,0)');
+          svg.getElementById('zone-led').setAttribute('fill','#c9821c');
+        }
+      },
+      {
+        label: 'Door open, no alarm', labelStyle: 'background:var(--critical-bg);color:var(--critical-text);border:1px solid var(--critical-border)',
+        caption: 'The door is opened by another bypass and its magnet swings away, but the reed stays closed under the attacker\u2019s magnet. The panel still reports the door closed: no intrusion alarm, no door-forced event.',
+        setup(svg) {
+          svg.getElementById('attack-magnet').style.opacity = '1';
+          svg.getElementById('success-group').style.opacity = '1';
+          svg.getElementById('door-group').setAttribute('transform','rotate(32 60 146)');
+          svg.getElementById('zone-led').setAttribute('fill','#0d9488');
+        }
+      }
+    ];
+
+    let currentState = 0;
+    const svg = document.getElementById('diagram');
+    function renderState(i) {
+      states[i].setup(svg);
+      document.getElementById('av-caption').textContent = states[i].caption;
+      document.getElementById('state-label').textContent = states[i].label;
+      document.getElementById('state-label').style.cssText = states[i].labelStyle;
+      document.getElementById('btn-prev').disabled = i === 0;
+      document.getElementById('btn-next').disabled = i === states.length - 1;
+      document.querySelectorAll('.av-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    }
+    function changeState(dir) { currentState = Math.max(0, Math.min(states.length - 1, currentState + dir)); renderState(currentState); }
+    function goState(i) { currentState = i; renderState(i); }
+
+    document.querySelectorAll('[data-mit-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mit-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.mitFilter;
+        document.querySelectorAll('#mit-grid .mit-card').forEach(c => { c.style.display = f === 'all' || c.dataset.mitCat === f ? '' : 'none'; });
+      });
+    });
+
+    // ---- Reference technology ----
+    const PRODUCTS = [
+    ];
+    CPSC.initProducts({ gridId: 'prod-grid', products: PRODUCTS });
+  </script>
+
+</body>
+</html>
